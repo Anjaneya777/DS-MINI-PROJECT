@@ -2,8 +2,8 @@
 
 An interactive, single-file web application for visualizing and learning **10 core data structures and algorithms** with smooth animations, a frosted-glass (Glassmorphism) interface, Light & Dark modes, and built-in complexity & algorithm guides.
 
-- **Live Production App (Vercel):** https://ds-visualizer-wine.vercel.app
-- **Team Alias (Vercel):** https://ds-visualizer-team-titens.vercel.app
+- **Live Production App (Vercel):** https://datastructures401.vercel.app/
+- **Team Alias (Vercel):** https://datastructures401.vercel.app/
 - **GitHub Repository:** https://github.com/Anjaneya777/DS-MINI-PROJECT
 
 ---
