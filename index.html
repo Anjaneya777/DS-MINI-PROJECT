@@ -6,35 +6,38 @@
   <title>DS Visualizer</title>
   <style>
     :root {
-      --bg: #f1f5fb;
-      --bg-glow-1: rgba(79, 70, 229, 0.12);
-      --bg-glow-2: rgba(14, 165, 233, 0.12);
-      --surface: rgba(255, 255, 255, 0.86);
-      --surface-solid: #ffffff;
-      --surface-alt: #f6f8fc;
-      --surface-elevated: #ffffff;
-      --border: rgba(148, 163, 184, 0.28);
-      --border-strong: rgba(100, 116, 139, 0.35);
+      --bg: #eaf1fb;
+      --orb-1: rgba(99, 102, 241, 0.28);
+      --orb-2: rgba(14, 165, 233, 0.26);
+      --orb-3: rgba(236, 72, 153, 0.16);
+      --glass: rgba(255, 255, 255, 0.58);
+      --glass-strong: rgba(255, 255, 255, 0.76);
+      --glass-subtle: rgba(255, 255, 255, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --glass-border-outer: rgba(148, 163, 184, 0.28);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 1px 0 0 rgba(255, 255, 255, 0.55);
       --text: #0f172a;
-      --text-muted: #526077;
+      --text-muted: #475569;
       --primary: #4f46e5;
       --primary-2: #0ea5e9;
       --primary-hover: #4338ca;
-      --primary-soft: rgba(79, 70, 229, 0.11);
+      --primary-soft: rgba(79, 70, 229, 0.12);
       --accent: #9333ea;
       --accent-soft: rgba(147, 51, 234, 0.12);
       --success: #059669;
-      --success-soft: rgba(5, 150, 105, 0.12);
+      --success-soft: rgba(5, 150, 105, 0.14);
       --warning: #d97706;
-      --warning-soft: rgba(217, 119, 6, 0.14);
+      --warning-soft: rgba(217, 119, 6, 0.15);
       --danger: #e11d48;
-      --danger-soft: rgba(225, 29, 72, 0.11);
-      --node-fill: #ffffff;
+      --danger-soft: rgba(225, 29, 72, 0.13);
+      --node-fill: rgba(255, 255, 255, 0.92);
       --node-stroke: #4f46e5;
-      --edge-stroke: #94a3b8;
-      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
-      --shadow-lg: 0 18px 45px rgba(15, 23, 42, 0.08);
-      --radius: 18px;
+      --edge-stroke: #64748b;
+      --code-bg: rgba(15, 23, 42, 0.06);
+      --shadow-glass: 0 14px 38px rgba(30, 41, 59, 0.1);
+      --shadow-card: 0 8px 24px rgba(30, 41, 59, 0.06);
+      --radius: 22px;
+      --radius-md: 15px;
       --radius-sm: 11px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -42,77 +45,126 @@
     }
 
     [data-theme="dark"] {
-      --bg: #070b14;
-      --bg-glow-1: rgba(99, 102, 241, 0.18);
-      --bg-glow-2: rgba(14, 165, 233, 0.14);
-      --surface: rgba(15, 23, 42, 0.78);
-      --surface-solid: #0f172a;
-      --surface-alt: #131c31;
-      --surface-elevated: #17223b;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(148, 163, 184, 0.28);
+      --bg: #050914;
+      --orb-1: rgba(99, 102, 241, 0.32);
+      --orb-2: rgba(14, 165, 233, 0.25);
+      --orb-3: rgba(168, 85, 247, 0.24);
+      --glass: rgba(15, 23, 42, 0.56);
+      --glass-strong: rgba(22, 32, 56, 0.74);
+      --glass-subtle: rgba(15, 23, 42, 0.38);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-border-outer: rgba(148, 163, 184, 0.18);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 1px 0 0 rgba(255, 255, 255, 0.06);
       --text: #f1f5f9;
       --text-muted: #94a3b8;
       --primary: #6366f1;
       --primary-2: #38bdf8;
       --primary-hover: #818cf8;
-      --primary-soft: rgba(99, 102, 241, 0.18);
+      --primary-soft: rgba(99, 102, 241, 0.22);
       --accent: #c084fc;
       --accent-soft: rgba(192, 132, 252, 0.18);
       --success: #34d399;
-      --success-soft: rgba(52, 211, 153, 0.16);
+      --success-soft: rgba(52, 211, 153, 0.18);
       --warning: #fbbf24;
-      --warning-soft: rgba(251, 191, 36, 0.16);
+      --warning-soft: rgba(251, 191, 36, 0.18);
       --danger: #fb7185;
-      --danger-soft: rgba(251, 113, 133, 0.16);
-      --node-fill: #162036;
+      --danger-soft: rgba(251, 113, 133, 0.18);
+      --node-fill: rgba(23, 34, 59, 0.92);
       --node-stroke: #818cf8;
-      --edge-stroke: #475569;
-      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
-      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
+      --edge-stroke: #64748b;
+      --code-bg: rgba(2, 6, 23, 0.52);
+      --shadow-glass: 0 22px 55px rgba(0, 0, 0, 0.52);
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       font-family: var(--sans);
       background-color: var(--bg);
-      background-image:
-        radial-gradient(900px 500px at 8% -8%, var(--bg-glow-1), transparent 65%),
-        radial-gradient(800px 520px at 95% 4%, var(--bg-glow-2), transparent 60%);
-      background-attachment: fixed;
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
+      overflow-x: hidden;
       transition: background-color 0.35s var(--ease), color 0.3s var(--ease);
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Ambient Glassmorphism Background Orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.9;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      top: -140px;
+      left: -100px;
+      background: var(--orb-1);
+    }
+
+    .orb-2 {
+      width: 480px;
+      height: 480px;
+      top: 18%;
+      right: -110px;
+      background: var(--orb-2);
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 420px;
+      height: 420px;
+      bottom: -130px;
+      left: 34%;
+      background: var(--orb-3);
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(34px, 26px, 0) scale(1.08); }
+    }
+
+    .glass-surface {
+      background: var(--glass);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid var(--glass-border-outer);
+      box-shadow: var(--shadow-glass), var(--glass-highlight);
+    }
+
     .app-shell {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 18px 22px 42px;
+      padding: 18px 22px 48px;
     }
 
     /* Header */
     header {
       position: sticky;
       top: 12px;
-      z-index: 40;
+      z-index: 50;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       padding: 12px 20px;
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
       margin-bottom: 18px;
       transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
     }
@@ -120,34 +172,34 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
     }
 
     .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #fff;
       display: grid;
       place-items: center;
       font-weight: 800;
       font-family: var(--mono);
-      font-size: 0.95rem;
-      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.32);
+      font-size: 0.98rem;
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45);
       flex-shrink: 0;
     }
 
     .brand-text h1 {
       margin: 0;
-      font-size: 1.28rem;
+      font-size: 1.32rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
     }
 
     .brand-sub {
-      font-size: 0.76rem;
+      font-size: 0.77rem;
       color: var(--text-muted);
       font-weight: 500;
     }
@@ -158,19 +210,30 @@
       gap: 10px;
     }
 
+    .topic-counter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-family: var(--mono);
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid rgba(79, 70, 229, 0.25);
+    }
+
     .theme-btn {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       padding: 8px 15px;
       border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-solid);
+      border: 1px solid var(--glass-border-outer);
+      background: var(--glass-strong);
       color: var(--text);
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-card), var(--glass-highlight);
       transition: transform 0.2s var(--ease), border-color 0.2s, background 0.2s;
     }
 
@@ -179,40 +242,33 @@
       transform: translateY(-1px);
     }
 
-    .theme-btn:active {
-      transform: scale(0.97);
-    }
+    .theme-btn:active { transform: scale(0.97); }
 
-    /* Studio Layout: Sidebar Rail + Main Stage */
+    /* Studio Layout */
     .workspace {
       display: grid;
-      grid-template-columns: 235px minmax(0, 1fr);
+      grid-template-columns: 248px minmax(0, 1fr);
       gap: 18px;
       align-items: start;
     }
 
-    /* Navigation Rail */
+    /* Glass Sidebar Rail */
     .nav-bar {
       position: sticky;
-      top: 84px;
+      top: 86px;
       display: flex;
       flex-direction: column;
       gap: 5px;
-      padding: 10px;
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
+      padding: 12px;
       border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
     }
 
     .nav-group-label {
-      font-size: 0.68rem;
+      font-size: 0.69rem;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.1em;
       color: var(--text-muted);
-      font-weight: 700;
+      font-weight: 800;
       padding: 4px 10px 6px;
     }
 
@@ -227,20 +283,19 @@
       color: var(--text-muted);
       padding: 9px 12px;
       border-radius: var(--radius-sm);
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.22s var(--ease);
       white-space: nowrap;
-      position: relative;
     }
 
     .nav-tab .tab-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
+      width: 23px;
+      height: 23px;
+      border-radius: 8px;
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border-outer);
       display: grid;
       place-items: center;
       font-family: var(--mono);
@@ -252,25 +307,27 @@
     }
 
     .nav-tab:hover {
-      background: var(--surface-alt);
+      background: var(--glass-subtle);
+      border-color: var(--glass-border-outer);
       color: var(--text);
-      transform: translateX(2px);
+      transform: translateX(3px);
     }
 
     .nav-tab.active {
-      background: linear-gradient(135deg, var(--primary), #6366f1);
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       transform: translateX(0);
     }
 
     .nav-tab.active .tab-num {
       background: rgba(255, 255, 255, 0.22);
-      border-color: rgba(255, 255, 255, 0.32);
+      border-color: rgba(255, 255, 255, 0.35);
       color: #ffffff;
     }
 
-    /* Right Content Column */
+    /* Stage Column */
     .stage-col {
       display: flex;
       flex-direction: column;
@@ -278,20 +335,16 @@
       min-width: 0;
     }
 
-    /* Status Pill Banner */
+    /* Status Banner */
     .status-bar {
       display: flex;
       align-items: center;
       gap: 11px;
-      padding: 11px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      font-size: 0.92rem;
+      padding: 12px 18px;
+      border-radius: 16px;
+      font-size: 0.93rem;
       font-weight: 600;
-      min-height: 46px;
-      box-shadow: var(--shadow-sm);
+      min-height: 48px;
       transition: all 0.25s var(--ease);
     }
 
@@ -306,7 +359,6 @@
     }
 
     .status-bar.info {
-      background: var(--surface);
       border-color: rgba(79, 70, 229, 0.32);
     }
 
@@ -343,18 +395,13 @@
     /* Topic Card */
     .topic-panel {
       display: none;
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow-lg);
       padding: 24px;
     }
 
     .topic-panel.active {
       display: block;
-      animation: panelEnter 0.32s var(--ease);
+      animation: panelEnter 0.34s var(--ease);
     }
 
     @keyframes panelEnter {
@@ -364,14 +411,22 @@
 
     .topic-header {
       display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .topic-title-wrap {
+      display: flex;
       flex-direction: column;
       gap: 4px;
-      margin-bottom: 16px;
     }
 
     .topic-header h2 {
       margin: 0;
-      font-size: 1.48rem;
+      font-size: 1.54rem;
       font-weight: 800;
       letter-spacing: -0.025em;
     }
@@ -382,6 +437,19 @@
       font-size: 0.94rem;
     }
 
+    .topic-tag {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      font-family: var(--mono);
+      letter-spacing: 0.03em;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(147, 51, 234, 0.28);
+      white-space: nowrap;
+    }
+
     /* Controls Toolbar */
     .controls {
       display: flex;
@@ -389,9 +457,10 @@
       align-items: center;
       gap: 8px;
       padding: 12px 14px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border-outer);
+      box-shadow: var(--glass-highlight);
+      border-radius: var(--radius-md);
       margin-bottom: 18px;
     }
 
@@ -409,8 +478,8 @@
     select {
       padding: 9px 13px;
       border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-solid);
+      border: 1px solid var(--glass-border-outer);
+      background: var(--glass-strong);
       color: var(--text);
       font-size: 0.9rem;
       font-family: var(--sans);
@@ -436,12 +505,13 @@
     button.btn {
       padding: 9px 15px;
       border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-solid);
+      border: 1px solid var(--glass-border-outer);
+      background: var(--glass-strong);
       color: var(--text);
       font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), var(--glass-highlight);
       transition: transform 0.16s var(--ease), background 0.18s, border-color 0.18s, box-shadow 0.18s;
     }
 
@@ -451,26 +521,20 @@
       transform: translateY(-1px);
     }
 
-    button.btn:active:not(:disabled) {
-      transform: scale(0.97);
-    }
-
-    button.btn:disabled {
-      opacity: 0.48;
-      cursor: not-allowed;
-    }
+    button.btn:active:not(:disabled) { transform: scale(0.97); }
+    button.btn:disabled { opacity: 0.48; cursor: not-allowed; }
 
     button.btn-primary {
-      background: linear-gradient(135deg, var(--primary), #6366f1);
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.26);
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
 
     button.btn-primary:hover:not(:disabled) {
       background: linear-gradient(135deg, var(--primary-hover), var(--primary));
-      border-color: transparent;
-      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.36);
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.38);
     }
 
     button.btn-danger {
@@ -483,15 +547,16 @@
       border-color: var(--danger);
     }
 
-    /* Visual Canvas */
+    /* Visual Stage */
     .visual-area {
-      background: var(--surface-alt);
-      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background: var(--glass-subtle);
+      background-image: radial-gradient(var(--glass-border-outer) 1px, transparent 1px);
       background-size: 20px 20px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border: 1px solid var(--glass-border-outer);
+      box-shadow: inset 0 2px 14px rgba(15, 23, 42, 0.04), var(--glass-highlight);
+      border-radius: 18px;
       padding: 22px 18px;
-      min-height: 310px;
+      min-height: 300px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -507,21 +572,127 @@
       font-size: 0.94rem;
       text-align: center;
       padding: 14px 20px;
-      background: var(--surface);
-      border: 1px dashed var(--border-strong);
+      background: var(--glass-strong);
+      border: 1px dashed var(--glass-border-outer);
       border-radius: 12px;
     }
 
     .complexity-note {
       margin-top: 16px;
       padding: 11px 16px;
-      border-radius: 11px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border-outer);
       border-left: 4px solid var(--primary);
       font-family: var(--mono);
       font-size: 0.82rem;
+      font-weight: 600;
       color: var(--text-muted);
+    }
+
+    /* Informative Topic Guide Bento */
+    .topic-guide {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .guide-card {
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border-outer);
+      box-shadow: var(--shadow-card), var(--glass-highlight);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guide-span-7 { grid-column: span 7; }
+    .guide-span-5 { grid-column: span 5; }
+    .guide-span-6 { grid-column: span 6; }
+    .guide-span-12 { grid-column: span 12; }
+
+    .guide-card h3 {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text);
+    }
+
+    .guide-card p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .guide-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .guide-list li strong { color: var(--text); }
+
+    .ops-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    .ops-table th,
+    .ops-table td {
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--glass-border-outer);
+      text-align: left;
+    }
+
+    .ops-table th {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .ops-table td.mono {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .pseudo-pre {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--code-bg);
+      border: 1px solid var(--glass-border-outer);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--text);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .try-banner {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft));
+      border: 1px solid rgba(79, 70, 229, 0.28);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
     }
 
     /* Capacity Meter */
@@ -533,19 +704,20 @@
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--text-muted);
-      background: var(--surface-solid);
-      padding: 6px 12px;
+      background: var(--glass-strong);
+      padding: 6px 14px;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--glass-border-outer);
+      box-shadow: var(--glass-highlight);
     }
 
     .cap-bar {
-      width: 90px;
+      width: 92px;
       height: 7px;
       border-radius: 999px;
-      background: var(--surface-alt);
+      background: var(--glass-subtle);
       overflow: hidden;
-      border: 1px solid var(--border);
+      border: 1px solid var(--glass-border-outer);
     }
 
     .cap-fill {
@@ -565,23 +737,23 @@
     }
 
     .stack-box {
-      width: 232px;
+      width: 234px;
       min-height: 320px;
-      border: 3px solid var(--border-strong);
+      border: 3px solid var(--glass-border-outer);
       border-top: none;
-      border-radius: 0 0 16px 16px;
+      border-radius: 0 0 18px 18px;
       padding: 12px;
       display: flex;
       flex-direction: column-reverse;
       gap: 7px;
-      background: var(--surface-solid);
-      box-shadow: inset 0 -10px 24px rgba(15, 23, 42, 0.04);
+      background: var(--glass-strong);
+      box-shadow: inset 0 -10px 24px rgba(15, 23, 42, 0.06), var(--glass-highlight);
       position: relative;
     }
 
     .stack-item {
       height: 33px;
-      border-radius: 9px;
+      border-radius: 10px;
       background: linear-gradient(135deg, var(--primary), #6366f1);
       color: #fff;
       font-family: var(--mono);
@@ -591,7 +763,7 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+      box-shadow: 0 5px 14px rgba(79, 70, 229, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       transition: transform 0.25s var(--ease), background 0.25s;
       animation: springIn 0.28s var(--ease);
     }
@@ -599,7 +771,7 @@
     .stack-item.highlight {
       background: linear-gradient(135deg, var(--warning), #f97316);
       transform: scale(1.04);
-      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.35);
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.36);
     }
 
     .marker-tag {
@@ -613,7 +785,7 @@
       border-radius: 999px;
       white-space: nowrap;
       font-family: var(--mono);
-      box-shadow: 0 4px 12px rgba(147, 51, 234, 0.28);
+      box-shadow: 0 4px 12px rgba(147, 51, 234, 0.3);
       animation: fadeSlideLeft 0.24s var(--ease);
     }
 
@@ -632,23 +804,23 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      min-height: 112px;
+      min-height: 114px;
       padding: 32px 18px;
-      border-top: 3px solid var(--border-strong);
-      border-bottom: 3px solid var(--border-strong);
-      background: var(--surface-solid);
-      border-radius: 14px;
+      border-top: 3px solid var(--glass-border-outer);
+      border-bottom: 3px solid var(--glass-border-outer);
+      background: var(--glass-strong);
+      border-radius: 16px;
       min-width: 300px;
       max-width: 100%;
       overflow-x: auto;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-card), var(--glass-highlight);
     }
 
     .queue-item {
       min-width: 60px;
       height: 50px;
       padding: 0 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #fff;
       font-family: var(--mono);
@@ -657,7 +829,7 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+      box-shadow: 0 5px 14px rgba(14, 165, 233, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       animation: springIn 0.28s var(--ease);
       transition: transform 0.25s var(--ease), background 0.25s;
       flex-shrink: 0;
@@ -677,7 +849,7 @@
       border-radius: 999px;
       color: #fff;
       white-space: nowrap;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
     }
 
     .q-front { top: -27px; background: var(--success); }
@@ -698,10 +870,10 @@
     .hanoi-badge {
       padding: 6px 14px;
       border-radius: 999px;
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border-outer);
       font-size: 0.85rem;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-card), var(--glass-highlight);
     }
 
     .hanoi-pegs {
@@ -716,11 +888,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border-outer);
+      border-radius: 16px;
       padding: 12px 10px 10px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-card), var(--glass-highlight);
     }
 
     .peg-area {
@@ -775,22 +947,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22), inset 0 2px 3px rgba(255, 255, 255, 0.35);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22), inset 0 2px 3px rgba(255, 255, 255, 0.38);
       animation: diskDrop 0.24s var(--ease);
     }
 
     /* Linked Lists */
-    .ll-wrapper {
-      width: 100%;
-      overflow-x: auto;
-      padding: 12px 6px;
-    }
-
-    .ll-svg-host {
-      display: flex;
-      justify-content: center;
-      min-width: min-content;
-    }
+    .ll-wrapper { width: 100%; overflow-x: auto; padding: 12px 6px; }
+    .ll-svg-host { display: flex; justify-content: center; min-width: min-content; }
 
     /* Sparse Matrix */
     .sparse-grid-wrap {
@@ -804,11 +967,11 @@
 
     .matrix-box,
     .triplet-box {
-      background: var(--surface-solid);
+      background: var(--glass-strong);
       padding: 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+      border-radius: 16px;
+      border: 1px solid var(--glass-border-outer);
+      box-shadow: var(--shadow-card), var(--glass-highlight);
     }
 
     .matrix-box h3,
@@ -836,8 +999,8 @@
     }
 
     .matrix-cell {
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
+      border: 1px solid var(--glass-border-outer);
+      background: var(--glass-subtle);
       cursor: pointer;
       border-radius: 9px;
       transition: transform 0.16s var(--ease), background 0.18s, border-color 0.18s;
@@ -849,7 +1012,7 @@
     }
 
     .matrix-cell.nonzero {
-      background: linear-gradient(135deg, var(--primary-soft), rgba(14, 165, 233, 0.15));
+      background: linear-gradient(135deg, var(--primary-soft), rgba(14, 165, 233, 0.18));
       color: var(--primary);
       font-weight: 800;
       border-color: var(--primary);
@@ -867,12 +1030,12 @@
     .triplet-table th,
     .triplet-table td {
       padding: 7px 10px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--glass-border-outer);
       text-align: center;
     }
 
     .triplet-table th {
-      background: var(--surface-alt);
+      background: var(--glass-subtle);
       color: var(--text-muted);
       font-size: 0.78rem;
       text-transform: uppercase;
@@ -881,9 +1044,9 @@
     .memory-stats {
       margin-top: 16px;
       padding: 12px 16px;
-      border-radius: 12px;
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border-outer);
       font-size: 0.88rem;
       font-weight: 600;
       width: 100%;
@@ -893,7 +1056,7 @@
       gap: 12px;
       align-items: center;
       justify-content: space-between;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-card), var(--glass-highlight);
     }
 
     /* SVG Trees */
@@ -916,26 +1079,26 @@
       fill: var(--node-fill);
       stroke: var(--node-stroke);
       stroke-width: 2.8;
-      filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.12));
-      transition: fill 0.25s var(--ease), stroke 0.25s var(--ease), transform 0.25s var(--ease);
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
+      transition: fill 0.25s var(--ease), stroke 0.25s var(--ease);
     }
 
     .tree-node-circle.visiting {
       fill: var(--warning);
       stroke: var(--warning);
-      filter: drop-shadow(0 0 12px rgba(217, 119, 6, 0.5));
+      filter: drop-shadow(0 0 14px rgba(217, 119, 6, 0.52));
     }
 
     .tree-node-circle.found {
       fill: var(--success);
       stroke: var(--success);
-      filter: drop-shadow(0 0 12px rgba(5, 150, 105, 0.45));
+      filter: drop-shadow(0 0 14px rgba(5, 150, 105, 0.48));
     }
 
     .tree-node-circle.rotated {
       fill: var(--accent);
       stroke: var(--accent);
-      filter: drop-shadow(0 0 12px rgba(147, 51, 234, 0.45));
+      filter: drop-shadow(0 0 14px rgba(147, 51, 234, 0.48));
     }
 
     .tree-node-text {
@@ -974,12 +1137,12 @@
     .info-pill {
       padding: 5px 14px;
       border-radius: 999px;
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border-outer);
       font-size: 0.84rem;
       font-weight: 700;
       font-family: var(--mono);
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-card), var(--glass-highlight);
     }
 
     .traversal-output {
@@ -987,14 +1150,14 @@
       width: 100%;
       max-width: 880px;
       padding: 13px 16px;
-      border-radius: 12px;
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border-outer);
       font-family: var(--mono);
       font-size: 0.94rem;
       font-weight: 700;
       word-break: break-word;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-card), var(--glass-highlight);
     }
 
     @keyframes springIn {
@@ -1012,32 +1175,24 @@
       to { opacity: 1; transform: translateX(0); }
     }
 
-    @media (max-width: 960px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 1020px) {
+      .workspace { grid-template-columns: 1fr; }
       .nav-bar {
         position: static;
         flex-direction: row;
         overflow-x: auto;
         padding: 8px;
       }
-      .nav-group-label {
-        display: none;
-      }
-      .nav-tab {
-        width: auto;
-        flex-shrink: 0;
-      }
-      .nav-tab:hover {
-        transform: none;
-      }
+      .nav-group-label { display: none; }
+      .nav-tab { width: auto; flex-shrink: 0; }
+      .nav-tab:hover { transform: none; }
+      .guide-span-7, .guide-span-5, .guide-span-6 { grid-column: span 12; }
     }
 
     @media (max-width: 720px) {
       .app-shell { padding: 10px 10px 28px; }
       header { padding: 11px 14px; top: 8px; }
-      .brand-sub { display: none; }
+      .brand-sub, .topic-counter-pill { display: none; }
       .topic-panel { padding: 16px; }
       .hanoi-pegs { grid-template-columns: 1fr; max-width: 340px; }
       .peg-area { height: 150px; }
@@ -1049,16 +1204,23 @@
   </style>
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
   <div class="app-shell">
-    <header>
+    <header class="glass-surface">
       <div class="brand">
         <div class="brand-logo">DS</div>
         <div class="brand-text">
           <h1>DS Visualizer</h1>
-          <div class="brand-sub">Interactive Data Structures &amp; Algorithms Studio</div>
+          <div class="brand-sub">Glassmorphism Interactive Data Structures &amp; Algorithms Guide</div>
         </div>
       </div>
       <div class="header-actions">
+        <span class="topic-counter-pill">10 Interactive Modules</span>
         <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle color theme">
           🌙 Dark Mode
         </button>
@@ -1066,22 +1228,25 @@
     </header>
 
     <div class="workspace">
-      <nav class="nav-bar" id="navBar" role="tablist" aria-label="Data Structure Topics">
-        <div class="nav-group-label">Data Structures</div>
+      <nav class="nav-bar glass-surface" id="navBar" role="tablist" aria-label="Data Structure Topics">
+        <div class="nav-group-label">10 Topics</div>
       </nav>
 
       <div class="stage-col">
-        <div id="statusBar" class="status-bar info" role="status" aria-live="polite">
+        <div id="statusBar" class="status-bar glass-surface info" role="status" aria-live="polite">
           <span class="status-dot"></span>
           <span id="statusText">Welcome to DS Visualizer! Choose an operation to begin.</span>
         </div>
 
         <main id="mainContent">
           <!-- 1. STACK -->
-          <section id="panel-stack" class="topic-panel" data-topic="stack">
+          <section id="panel-stack" class="topic-panel glass-surface" data-topic="stack">
             <div class="topic-header">
-              <h2>Stack (LIFO)</h2>
-              <p class="topic-desc">A linear Last-In, First-Out structure where insertions and removals happen only at the TOP (max 8 items).</p>
+              <div class="topic-title-wrap">
+                <h2>Stack (LIFO)</h2>
+                <p class="topic-desc">A linear Last-In, First-Out structure where insertions and removals happen only at the TOP (max 8 items).</p>
+              </div>
+              <span class="topic-tag">Linear • LIFO</span>
             </div>
             <div class="controls">
               <input type="text" id="stackInput" placeholder="Enter number" aria-label="Stack value" />
@@ -1092,13 +1257,17 @@
             </div>
             <div class="visual-area" id="stackVisual"></div>
             <div class="complexity-note">Time Complexity: Push O(1) | Pop O(1) | Peek O(1) | Space O(n)</div>
+            <div class="topic-guide" data-guide="stack"></div>
           </section>
 
           <!-- 2. QUEUE -->
-          <section id="panel-queue" class="topic-panel" data-topic="queue">
+          <section id="panel-queue" class="topic-panel glass-surface" data-topic="queue">
             <div class="topic-header">
-              <h2>Queue (FIFO)</h2>
-              <p class="topic-desc">A linear First-In, First-Out structure where items enter at the REAR and leave from the FRONT (max 8 items).</p>
+              <div class="topic-title-wrap">
+                <h2>Queue (FIFO)</h2>
+                <p class="topic-desc">A linear First-In, First-Out structure where items enter at the REAR and leave from the FRONT (max 8 items).</p>
+              </div>
+              <span class="topic-tag">Linear • FIFO</span>
             </div>
             <div class="controls">
               <input type="text" id="queueInput" placeholder="Enter number" aria-label="Queue value" />
@@ -1109,13 +1278,17 @@
             </div>
             <div class="visual-area" id="queueVisual"></div>
             <div class="complexity-note">Time Complexity: Enqueue O(1) | Dequeue O(1) | Front O(1) | Space O(n)</div>
+            <div class="topic-guide" data-guide="queue"></div>
           </section>
 
           <!-- 3. TOWER OF HANOI -->
-          <section id="panel-hanoi" class="topic-panel" data-topic="hanoi">
+          <section id="panel-hanoi" class="topic-panel glass-surface" data-topic="hanoi">
             <div class="topic-header">
-              <h2>Tower of Hanoi</h2>
-              <p class="topic-desc">Classic recursive puzzle: move all disks from peg A to peg C without placing a larger disk onto a smaller one.</p>
+              <div class="topic-title-wrap">
+                <h2>Tower of Hanoi</h2>
+                <p class="topic-desc">Classic recursive puzzle: move all disks from peg A to peg C without placing a larger disk onto a smaller one.</p>
+              </div>
+              <span class="topic-tag">Recursion • 2^n - 1</span>
             </div>
             <div class="controls">
               <label for="hanoiDisksSelect">Disks (2–6):
@@ -1133,13 +1306,17 @@
             </div>
             <div class="visual-area" id="hanoiVisual"></div>
             <div class="complexity-note">Time Complexity: O(2^n) — Minimum moves required = 2^n - 1 | Space O(n)</div>
+            <div class="topic-guide" data-guide="hanoi"></div>
           </section>
 
           <!-- 4. SINGLY LINKED LIST -->
-          <section id="panel-singly" class="topic-panel" data-topic="singly">
+          <section id="panel-singly" class="topic-panel glass-surface" data-topic="singly">
             <div class="topic-header">
-              <h2>Singly Linked List</h2>
-              <p class="topic-desc">A chain of [data | next] nodes connected by forward pointers ending at NULL.</p>
+              <div class="topic-title-wrap">
+                <h2>Singly Linked List</h2>
+                <p class="topic-desc">A chain of [data | next] nodes connected by forward pointers ending at NULL.</p>
+              </div>
+              <span class="topic-tag">Dynamic • Pointers</span>
             </div>
             <div class="controls">
               <input type="text" id="sllInput" placeholder="Enter number" aria-label="Singly linked list value" />
@@ -1152,13 +1329,17 @@
             </div>
             <div class="visual-area" id="sllVisual"></div>
             <div class="complexity-note">Time Complexity: Insert/Delete Head O(1) | Insert/Delete Tail O(n) | Search/Delete Value O(n)</div>
+            <div class="topic-guide" data-guide="singly"></div>
           </section>
 
           <!-- 5. CIRCULAR LINKED LIST -->
-          <section id="panel-circular" class="topic-panel" data-topic="circular">
+          <section id="panel-circular" class="topic-panel glass-surface" data-topic="circular">
             <div class="topic-header">
-              <h2>Circular Linked List</h2>
-              <p class="topic-desc">A linked list of [data | next] nodes where the last node's next pointer loops back to HEAD.</p>
+              <div class="topic-title-wrap">
+                <h2>Circular Linked List</h2>
+                <p class="topic-desc">A linked list of [data | next] nodes where the last node's next pointer loops back to HEAD.</p>
+              </div>
+              <span class="topic-tag">Cyclic • Ring</span>
             </div>
             <div class="controls">
               <input type="text" id="cllInput" placeholder="Enter number" aria-label="Circular linked list value" />
@@ -1171,13 +1352,17 @@
             </div>
             <div class="visual-area" id="cllVisual"></div>
             <div class="complexity-note">Time Complexity: Insert/Delete Head O(n) (or O(1) with tail pointer) | Search/Delete Value O(n)</div>
+            <div class="topic-guide" data-guide="circular"></div>
           </section>
 
           <!-- 6. SPARSE MATRIX -->
-          <section id="panel-sparse" class="topic-panel" data-topic="sparse">
+          <section id="panel-sparse" class="topic-panel glass-surface" data-topic="sparse">
             <div class="topic-header">
-              <h2>Sparse Matrix (5×5 Triplet Representation)</h2>
-              <p class="topic-desc">Stores only non-zero entries as (row, col, value) triplets to save memory on mostly-zero matrices.</p>
+              <div class="topic-title-wrap">
+                <h2>Sparse Matrix (5×5 Triplet Representation)</h2>
+                <p class="topic-desc">Stores only non-zero entries as (row, col, value) triplets to save memory on mostly-zero matrices.</p>
+              </div>
+              <span class="topic-tag">Compression • 3-Tuple</span>
             </div>
             <div class="controls">
               <label>Row (0–4): <input type="number" id="sparseRow" class="sm-num" min="0" max="4" value="0" /></label>
@@ -1189,13 +1374,17 @@
             </div>
             <div class="visual-area" id="sparseVisual"></div>
             <div class="complexity-note">Time Complexity: Dense Access O(1) | Triplet Lookup O(k) | Space: O(3k) vs O(R×C)</div>
+            <div class="topic-guide" data-guide="sparse"></div>
           </section>
 
           <!-- 7. BINARY TREE -->
-          <section id="panel-binary-tree" class="topic-panel" data-topic="binary-tree">
+          <section id="panel-binary-tree" class="topic-panel glass-surface" data-topic="binary-tree">
             <div class="topic-header">
-              <h2>Binary Tree</h2>
-              <p class="topic-desc">Hierarchical tree where each node has at most two children; insertions fill level-by-level from left to right.</p>
+              <div class="topic-title-wrap">
+                <h2>Binary Tree</h2>
+                <p class="topic-desc">Hierarchical tree where each node has at most two children; insertions fill level-by-level from left to right.</p>
+              </div>
+              <span class="topic-tag">Hierarchical • BFS Fill</span>
             </div>
             <div class="controls">
               <input type="text" id="btInput" placeholder="Enter number" aria-label="Binary tree value" />
@@ -1206,13 +1395,17 @@
             </div>
             <div class="visual-area" id="btVisual"></div>
             <div class="complexity-note">Time Complexity: Level-order Insert O(n) | Delete O(n) | Search O(n) | Space O(n)</div>
+            <div class="topic-guide" data-guide="binary-tree"></div>
           </section>
 
           <!-- 8. BINARY SEARCH TREE -->
-          <section id="panel-bst" class="topic-panel" data-topic="bst">
+          <section id="panel-bst" class="topic-panel glass-surface" data-topic="bst">
             <div class="topic-header">
-              <h2>Binary Search Tree (BST)</h2>
-              <p class="topic-desc">Ordered binary tree where left descendants are smaller and right descendants are larger than each node.</p>
+              <div class="topic-title-wrap">
+                <h2>Binary Search Tree (BST)</h2>
+                <p class="topic-desc">Ordered binary tree where left descendants are smaller and right descendants are larger than each node.</p>
+              </div>
+              <span class="topic-tag">Ordered • Search Tree</span>
             </div>
             <div class="controls">
               <input type="text" id="bstInput" placeholder="Enter number" aria-label="BST value" />
@@ -1224,13 +1417,17 @@
             </div>
             <div class="visual-area" id="bstVisual"></div>
             <div class="complexity-note">Time Complexity: Search/Insert/Delete Avg O(log n), Worst O(n) | Inorder yields sorted sequence</div>
+            <div class="topic-guide" data-guide="bst"></div>
           </section>
 
           <!-- 9. AVL TREE -->
-          <section id="panel-avl" class="topic-panel" data-topic="avl">
+          <section id="panel-avl" class="topic-panel glass-surface" data-topic="avl">
             <div class="topic-header">
-              <h2>AVL Tree (Self-Balancing BST)</h2>
-              <p class="topic-desc">Height-balanced BST maintaining Balance Factor ∈ {-1, 0, +1} via LL, RR, LR, and RL rotations.</p>
+              <div class="topic-title-wrap">
+                <h2>AVL Tree (Self-Balancing BST)</h2>
+                <p class="topic-desc">Height-balanced BST maintaining Balance Factor ∈ {-1, 0, +1} via LL, RR, LR, and RL rotations.</p>
+              </div>
+              <span class="topic-tag">Self-Balancing • O(log n)</span>
             </div>
             <div class="controls">
               <input type="text" id="avlInput" placeholder="Enter number" aria-label="AVL value" />
@@ -1240,13 +1437,17 @@
             </div>
             <div class="visual-area" id="avlVisual"></div>
             <div class="complexity-note">Time Complexity: Search O(log n) | Insert O(log n) | Delete O(log n) | Rotations O(1)</div>
+            <div class="topic-guide" data-guide="avl"></div>
           </section>
 
           <!-- 10. TRAVERSALS -->
-          <section id="panel-traversals" class="topic-panel" data-topic="traversals">
+          <section id="panel-traversals" class="topic-panel glass-surface" data-topic="traversals">
             <div class="topic-header">
-              <h2>Tree Traversals</h2>
-              <p class="topic-desc">Animated node-by-node visits on a BST: Preorder (NLR), Inorder (LNR), Postorder (LRN), and Level-order (BFS).</p>
+              <div class="topic-title-wrap">
+                <h2>Tree Traversals</h2>
+                <p class="topic-desc">Animated node-by-node visits on a BST: Preorder (NLR), Inorder (LNR), Postorder (LRN), and Level-order (BFS).</p>
+              </div>
+              <span class="topic-tag">DFS &amp; BFS • Visits</span>
             </div>
             <div class="controls">
               <input type="text" id="travInput" placeholder="Insert value (BST)" aria-label="Traversal tree insert value" />
@@ -1260,6 +1461,7 @@
             </div>
             <div class="visual-area" id="travVisual"></div>
             <div class="complexity-note">Time Complexity: Preorder / Inorder / Postorder / Level-order = O(n) | Space O(h) or O(w)</div>
+            <div class="topic-guide" data-guide="traversals"></div>
           </section>
         </main>
       </div>
@@ -1269,6 +1471,217 @@
   <script>
     (function () {
       "use strict";
+
+      /* ========== TOPIC EDUCATIONAL GUIDES (ALL 10) ========== */
+      const TOPIC_GUIDES = {
+        "stack": {
+          overview: "A Stack restricts all insertions (push) and deletions (pop) to one end called TOP, enforcing Last-In, First-Out (LIFO) order. When backed by a fixed-size array (capacity 8 here), attempting to push onto a full stack causes Stack Overflow, while popping an empty stack causes Stack Underflow.",
+          useCases: [
+            "Function Call Stack & recursion frame tracking in every CPU/runtime",
+            "Undo / Redo history stacks in code editors and design apps",
+            "Balanced parentheses checking & postfix/prefix expression evaluation",
+            "Browser back-button navigation and DFS backtracking"
+          ],
+          ops: [
+            { op: "Push(x)", time: "O(1)", space: "O(1)", note: "Add element at TOP" },
+            { op: "Pop()", time: "O(1)", space: "O(1)", note: "Remove & return TOP" },
+            { op: "Peek()", time: "O(1)", space: "O(1)", note: "Read TOP without removing" },
+            { op: "isEmpty / isFull", time: "O(1)", space: "O(1)", note: "Check underflow / overflow" }
+          ],
+          pseudocode: "push(val):\n  if top == MAX - 1: error 'Stack Overflow'\n  stack[++top] = val\n\npop():\n  if top == -1: error 'Stack Underflow'\n  return stack[top--]",
+          tip: "Try pushing 8 numbers to hit capacity, then push a 9th number to observe Stack Overflow protection."
+        },
+        "queue": {
+          overview: "A Queue follows First-In, First-Out (FIFO) ordering: elements enter at the REAR and exit from the FRONT, just like a ticket line. Both FRONT and REAR pointers track the active boundaries so enqueue and dequeue run in constant time.",
+          useCases: [
+            "CPU & OS task scheduling (Ready Queue, Print Spooler)",
+            "Breadth-First Search (BFS) and Level-order tree/graph traversal",
+            "Asynchronous message brokers, web request buffers, and rate limiters",
+            "Producer-consumer pipelines and network packet buffering"
+          ],
+          ops: [
+            { op: "Enqueue(x)", time: "O(1)", space: "O(1)", note: "Insert at REAR" },
+            { op: "Dequeue()", time: "O(1)*", space: "O(1)", note: "Remove from FRONT (*circular/linked)" },
+            { op: "Front()", time: "O(1)", space: "O(1)", note: "Inspect oldest item" },
+            { op: "Overflow Check", time: "O(1)", space: "O(1)", note: "Enforced at max 8 items" }
+          ],
+          pseudocode: "enqueue(val):\n  if size == MAX: error 'Queue Overflow'\n  rear = (rear + 1) % MAX\n  queue[rear] = val; size++\n\ndequeue():\n  if size == 0: error 'Queue Underflow'\n  front = (front + 1) % MAX; size--",
+          tip: "Enqueue 1 item to see FRONT and REAR point to the same element, then enqueue more and watch REAR advance."
+        },
+        "hanoi": {
+          overview: "Tower of Hanoi demonstrates how recursion breaks a problem of size n into two subproblems of size n-1 plus one base disk move. With n disks, the minimum number of moves is strictly 2^n - 1 (e.g., 3 disks = 7 moves, 6 disks = 63 moves).",
+          useCases: [
+            "Teaching recursive call trees and mathematical induction",
+            "Benchmarking state-space search and planning algorithms",
+            "Backup rotation schemes (Tower of Hanoi tape/snapshot rotation)",
+            "Understanding exponential O(2^n) time growth vs small n"
+          ],
+          ops: [
+            { op: "2 Disks", time: "3 moves", space: "O(2)", note: "2^2 - 1 = 3" },
+            { op: "3 Disks", time: "7 moves", space: "O(3)", note: "2^3 - 1 = 7" },
+            { op: "4 Disks", time: "15 moves", space: "O(4)", note: "2^4 - 1 = 15" },
+            { op: "n Disks", time: "O(2^n)", space: "O(n)", note: "Call stack depth = n" }
+          ],
+          pseudocode: "hanoi(n, src, dst, aux):\n  if n == 0: return\n  hanoi(n - 1, src, aux, dst)\n  move disk n from src -> dst\n  hanoi(n - 1, aux, dst, src)",
+          tip: "Select 3 Disks and click Next Step or Auto Solve to watch the exact 7-move optimal sequence from Peg A to Peg C."
+        },
+        "singly": {
+          overview: "A Singly Linked List stores elements in non-contiguous heap nodes, where each node holds [data | next]. Unlike arrays, insertions and deletions at HEAD require zero element shifting—just updating a pointer—while the final node points to NULL.",
+          useCases: [
+            "Implementing dynamic Stacks, Queues, and Hash Table chaining buckets",
+            "Memory allocators and free-block lists",
+            "Music playlists / undo chains where forward traversal dominates",
+            "Building adjacency lists for sparse graphs"
+          ],
+          ops: [
+            { op: "Insert Head", time: "O(1)", space: "O(1)", note: "Rewire HEAD pointer" },
+            { op: "Insert Tail", time: "O(n)", space: "O(1)", note: "Traverse to last node (O(1) w/ tail)" },
+            { op: "Delete Head", time: "O(1)", space: "O(1)", note: "Advance HEAD = HEAD.next" },
+            { op: "Search / Del Val", time: "O(n)", space: "O(1)", note: "Linear pointer walk from HEAD" }
+          ],
+          pseudocode: "search(target):\n  curr = head\n  while curr != NULL:\n    if curr.data == target: return curr\n    curr = curr.next\n  return NULL",
+          tip: "Insert a few values at Head and Tail, then click Search to watch the pointer traverse node-by-node until NULL."
+        },
+        "circular": {
+          overview: "A Circular Linked List links the tail node's next pointer back to HEAD instead of NULL, forming a closed ring. Starting from any node, you can reach every other node by following next pointers—ideal for cyclic, repeating workflows.",
+          useCases: [
+            "Round-Robin CPU time-slice scheduling across processes",
+            "Multiplayer turn-based games & circular carousels",
+            "Continuous streaming audio/video ring buffers",
+            "Josephus problem and cyclic token-ring networks"
+          ],
+          ops: [
+            { op: "Insert Head/Tail", time: "O(n)", space: "O(1)", note: "Update last.next -> HEAD (O(1) w/ tail)" },
+            { op: "Delete Head/Tail", time: "O(n)", space: "O(1)", note: "Preserve cycle back to HEAD" },
+            { op: "Delete Value", time: "O(n)", space: "O(1)", note: "Stop after 1 full cycle" },
+            { op: "Search", time: "O(n)", space: "O(1)", note: "Uses do-while until back at HEAD" }
+          ],
+          pseudocode: "traverse(head):\n  if head == NULL: return\n  curr = head\n  do:\n    visit(curr.data)\n    curr = curr.next\n  while curr != head",
+          tip: "Even with just 1 node, notice how the return arrow points back to HEAD rather than terminating at NULL."
+        },
+        "sparse": {
+          overview: "A Sparse Matrix contains mostly zero entries. Instead of storing all R × C cells, the Triplet (COO) format stores only the k non-zero elements as (row, col, value) tuples—dramatically reducing memory whenever 3k < R × C.",
+          useCases: [
+            "Graph adjacency matrices for social networks and web links",
+            "Finite Element Analysis (FEA) and physics/engineering simulations",
+            "Recommendation systems (user-item ratings matrices)",
+            "NLP TF-IDF word-document matrices and deep learning pruning"
+          ],
+          ops: [
+            { op: "Dense Storage", time: "O(1) access", space: "O(R × C)", note: "25 ints (100 B) for 5×5" },
+            { op: "Triplet Storage", time: "O(k) lookup", space: "O(3k)", note: "Saves space when k <= 8" },
+            { op: "Set Cell (v=0)", time: "O(k)", space: "Frees 3 ints", note: "Removes entry from triplets" },
+            { op: "Memory Saved", time: "—", space: "(25 - 3k) / 25", note: "Up to 100% when empty" }
+          ],
+          pseudocode: "toTriplets(matrix):\n  triplets = []\n  for r in 0..4:\n    for c in 0..4:\n      if matrix[r][c] != 0:\n        triplets.append((r, c, matrix[r][c]))",
+          tip: "Click any cell directly in the 5×5 grid to load its coordinates, set it to 0, and watch the memory savings jump."
+        },
+        "binary-tree": {
+          overview: "A general Binary Tree allows each node up to two children (left and right) without ordering constraints. Level-order insertion fills each depth left-to-right (creating a Complete Binary Tree), while deletion swaps the target with the deepest rightmost node.",
+          useCases: [
+            "Binary Heaps & Priority Queues (stored compactly as level-order arrays)",
+            "Abstract Syntax Trees (AST) & arithmetic expression trees",
+            "Huffman coding trees for lossless data compression",
+            "Decision trees and hierarchical UI/DOM structures"
+          ],
+          ops: [
+            { op: "Level-order Insert", time: "O(n)", space: "O(w)", note: "BFS finds first open child slot" },
+            { op: "Delete(x)", time: "O(n)", space: "O(w)", note: "Replace with deepest rightmost node" },
+            { op: "Search(x)", time: "O(n)", space: "O(w)", note: "Must check nodes via BFS/DFS" },
+            { op: "Max Nodes at lvl L", time: "2^L", space: "—", note: "Height h holds up to 2^(h+1)-1" }
+          ],
+          pseudocode: "levelInsert(root, val):\n  q = [root]\n  while q not empty:\n    n = q.popFront()\n    if !n.left: n.left = Node(val); return\n    if !n.right: n.right = Node(val); return\n    q.push(n.left, n.right)",
+          tip: "Insert numbers 1 through 7 to see a perfectly filled 3-level complete binary tree."
+        },
+        "bst": {
+          overview: "A Binary Search Tree enforces the BST invariant at every node: all keys in the left subtree are strictly smaller, and all keys in the right subtree are strictly larger. Deletion handles 3 distinct cases: leaf, single child, or two children (using the inorder successor).",
+          useCases: [
+            "In-memory ordered dictionaries, sets, and range queries",
+            "Autocomplete / nearest-key lookup and interval trees",
+            "Database index foundations (leading to B-Trees / B+ Trees)",
+            "Dynamic sorting: Inorder traversal outputs sorted keys"
+          ],
+          ops: [
+            { op: "Search(x)", time: "O(log n) avg", space: "O(h)", note: "O(n) worst if skewed" },
+            { op: "Insert(x)", time: "O(log n) avg", space: "O(1) iter", note: "Follows < left, > right" },
+            { op: "Delete (0/1 child)", time: "O(h)", space: "O(h)", note: "Bypass deleted node" },
+            { op: "Delete (2 children)", time: "O(h)", space: "O(h)", note: "Copy min of right subtree" }
+          ],
+          pseudocode: "search(node, key):\n  while node != NULL:\n    if key == node.val: return node\n    node = key < node.val ? node.left : node.right\n  return NULL",
+          tip: "Load Sample, then Delete 20 (leaf), 30 (one child), and 50 (two children) to see all 3 BST deletion cases."
+        },
+        "avl": {
+          overview: "An AVL Tree is a self-balancing BST where every node maintains Balance Factor BF = height(left) - height(right) ∈ {-1, 0, +1}. Whenever an insert or delete pushes |BF| > 1, local O(1) rotations (LL, RR, LR, or RL) restore logarithmic height.",
+          useCases: [
+            "Read-heavy databases and lookup tables needing strict O(log n) worst-case",
+            "OS kernel memory map / virtual address space trees",
+            "Real-time systems where worst-case latency spikes are unacceptable",
+            "Ordered symbol tables and spatial index structures"
+          ],
+          ops: [
+            { op: "LL (BF > +1)", time: "O(1) rot", space: "O(1)", note: "Single Right Rotation" },
+            { op: "RR (BF < -1)", time: "O(1) rot", space: "O(1)", note: "Single Left Rotation" },
+            { op: "LR (Left-Right)", time: "O(1) rot", space: "O(1)", note: "Left(child) + Right(node)" },
+            { op: "RL (Right-Left)", time: "O(1) rot", space: "O(1)", note: "Right(child) + Left(node)" }
+          ],
+          pseudocode: "balance(node):\n  bf = height(node.left) - height(node.right)\n  if bf > 1:  return bf(left)>=0 ? rightRot(n) : LR(n)\n  if bf < -1: return bf(right)<=0 ? leftRot(n) : RL(n)\n  return node",
+          tip: "Insert 10, 20, 30 to trigger an RR Left Rotation! Clear and try 30, 10, 20 to see a double LR Rotation."
+        },
+        "traversals": {
+          overview: "Tree Traversals define systematic orders to visit every node exactly once. Depth-First traversals (Preorder, Inorder, Postorder) follow recursion/stack paths, while Level-order uses Breadth-First Search (Queue) level by level.",
+          useCases: [
+            "Preorder (N-L-R): Serializing/cloning a tree & prefix notation",
+            "Inorder (L-N-R): Retrieving sorted values from a BST",
+            "Postorder (L-R-N): Safe bottom-up deletion & postfix expression eval",
+            "Level-order (BFS): Shortest-path depth checks & level summaries"
+          ],
+          ops: [
+            { op: "Preorder", time: "O(n)", space: "O(h)", note: "Root -> Left -> Right" },
+            { op: "Inorder", time: "O(n)", space: "O(h)", note: "Left -> Root -> Right (Sorted!)" },
+            { op: "Postorder", time: "O(n)", space: "O(h)", note: "Left -> Right -> Root" },
+            { op: "Level-order", time: "O(n)", space: "O(w)", note: "Queue-based BFS by depth" }
+          ],
+          pseudocode: "inorder(node):          levelOrder(root):\n  if !node: return        q = [root]\n  inorder(node.left)      while q:\n  visit(node.val)           n = q.popFront(); visit(n)\n  inorder(node.right)       push children of n",
+          tip: "Run Inorder on the default BST to see sorted output (20 → 30 → 40 → 50 → 60 → 70 → 80), or click Use BST Tab."
+        }
+      };
+
+      function renderTopicGuides() {
+        document.querySelectorAll(".topic-guide[data-guide]").forEach((host) => {
+          const key = host.dataset.guide;
+          const g = TOPIC_GUIDES[key];
+          if (!g) return;
+
+          const useCasesHtml = g.useCases.map((item) => `<li>${item}</li>`).join("");
+          const opsHtml = g.ops
+            .map((r) => `<tr><td><strong>${r.op}</strong></td><td class="mono">${r.time}</td><td class="mono">${r.space}</td><td>${r.note}</td></tr>`)
+            .join("");
+
+          host.innerHTML = `
+            <div class="guide-card guide-span-7">
+              <h3>📘 How It Works</h3>
+              <p>${g.overview}</p>
+              <div class="try-banner">💡 Try It: ${g.tip}</div>
+            </div>
+            <div class="guide-card guide-span-5">
+              <h3>🚀 Real-World Applications</h3>
+              <ul class="guide-list">${useCasesHtml}</ul>
+            </div>
+            <div class="guide-card guide-span-6">
+              <h3>⚡ Operation Complexity</h3>
+              <table class="ops-table">
+                <thead><tr><th>Operation</th><th>Time</th><th>Space</th><th>Behavior</th></tr></thead>
+                <tbody>${opsHtml}</tbody>
+              </table>
+            </div>
+            <div class="guide-card guide-span-6">
+              <h3>🧩 Core Algorithm / Pseudocode</h3>
+              <pre class="pseudo-pre"></pre>
+            </div>
+          `;
+          host.querySelector(".pseudo-pre").textContent = g.pseudocode;
+        });
+      }
 
       /* ========== GLOBAL HELPERS & NAVIGATION ========== */
       const TOPICS = [
@@ -1318,7 +1731,7 @@
 
       function setStatus(message, type = "info") {
         statusText.textContent = message;
-        statusBar.className = "status-bar " + type;
+        statusBar.className = "status-bar glass-surface " + type;
       }
 
       function parseNumericInput(inputEl, label = "value") {
@@ -1777,7 +2190,7 @@
             <text x="58" y="52" fill="#fff" font-family="var(--mono)" font-weight="700" font-size="13" text-anchor="middle" dominant-baseline="central">HEAD</text>
             <line x1="96" y1="52" x2="152" y2="52" stroke="var(--edge-stroke)" stroke-width="2.6" />
             <polygon points="152,46 164,52 152,58" fill="var(--edge-stroke)" />
-            <rect x="166" y="34" width="84" height="36" rx="10" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="2" />
+            <rect x="166" y="34" width="84" height="36" rx="10" fill="var(--node-fill)" stroke="var(--glass-border-outer)" stroke-width="2" />
             <text x="208" y="52" fill="var(--text-muted)" font-family="var(--mono)" font-weight="700" font-size="13" text-anchor="middle" dominant-baseline="central">NULL</text>
           `;
           host.appendChild(svg);
@@ -1815,7 +2228,7 @@
           const isFound = idx === foundIdx;
           const isVisit = idx === highlightIdx;
           const strokeColor = isFound ? "var(--success)" : isVisit ? "var(--warning)" : "var(--primary)";
-          const fillColor = isFound ? "var(--success-soft)" : isVisit ? "var(--warning-soft)" : "var(--surface-solid)";
+          const fillColor = isFound ? "var(--success-soft)" : isVisit ? "var(--warning-soft)" : "var(--node-fill)";
 
           const rect = document.createElementNS(NS, "rect");
           rect.setAttribute("x", String(x));
@@ -1906,8 +2319,8 @@
           nullRect.setAttribute("width", "66");
           nullRect.setAttribute("height", String(nodeH - 8));
           nullRect.setAttribute("rx", "9");
-          nullRect.setAttribute("fill", "var(--surface-solid)");
-          nullRect.setAttribute("stroke", "var(--border-strong)");
+          nullRect.setAttribute("fill", "var(--node-fill)");
+          nullRect.setAttribute("stroke", "var(--glass-border-outer)");
           nullRect.setAttribute("stroke-width", "2");
           svg.appendChild(nullRect);
 
@@ -2928,6 +3341,7 @@
       bindEnterKey(travInput, document.getElementById("travInsertBtn"));
 
       /* ========== INITIALIZE ALL VIEWS ========== */
+      renderTopicGuides();
       renderStack();
       renderQueue();
       resetHanoi(3);
