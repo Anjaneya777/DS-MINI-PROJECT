@@ -1,0 +1,2742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DS Visualizer</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #eef2f8;
+      --border: #d7dfec;
+      --text: #182235;
+      --text-muted: #5a6780;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.12);
+      --accent: #7c3aed;
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.14);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --node-fill: #ffffff;
+      --node-stroke: #2563eb;
+      --edge-stroke: #94a3b8;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #1b2640;
+      --border: #2a3958;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --accent: #a78bfa;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --node-fill: #1e293b;
+      --node-stroke: #60a5fa;
+      --edge-stroke: #475569;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 18px 36px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+    }
+
+    /* Status Line */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 14px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      min-height: 44px;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .status-bar.info {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .status-bar.success {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .status-bar.success .status-dot { background: var(--success); }
+
+    .status-bar.warning {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+    .status-bar.warning .status-dot { background: var(--warning); }
+
+    .status-bar.error {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .status-bar.error .status-dot { background: var(--danger); }
+
+    /* Topic Card */
+    .topic-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .topic-panel.active {
+      display: block;
+    }
+
+    .topic-header {
+      margin-bottom: 14px;
+    }
+
+    .topic-header h2 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+    }
+
+    .topic-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .controls label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: var(--sans);
+      min-width: 120px;
+      outline: none;
+    }
+
+    input.sm-num {
+      width: 72px;
+      min-width: 72px;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    button.btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s, background 0.15s, border-color 0.15s;
+    }
+
+    button.btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    button.btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    button.btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    button.btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    button.btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    button.btn-danger {
+      color: var(--danger);
+      border-color: rgba(220, 38, 38, 0.35);
+    }
+
+    button.btn-danger:hover:not(:disabled) {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    /* Visual Area */
+    .visual-area {
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    .empty-msg {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .complexity-note {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Stack Visual */
+    .stack-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .stack-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stack-box {
+      width: 220px;
+      min-height: 310px;
+      border: 3px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 6px;
+      background: var(--surface);
+      position: relative;
+    }
+
+    .stack-item {
+      height: 32px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #fff;
+      font-family: var(--mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.2s, background 0.2s;
+      animation: popIn 0.2s ease;
+    }
+
+    .stack-item.highlight {
+      background: var(--warning);
+      transform: scale(1.03);
+    }
+
+    .marker-tag {
+      position: absolute;
+      left: calc(100% + 12px);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-family: var(--mono);
+    }
+
+    .marker-tag::before {
+      content: "← ";
+    }
+
+    /* Queue Visual */
+    .queue-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .queue-track {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 92px;
+      padding: 28px 14px 28px;
+      border-top: 3px solid var(--border);
+      border-bottom: 3px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      min-width: 280px;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .queue-item {
+      min-width: 56px;
+      height: 48px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-family: var(--mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: popIn 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .queue-item.highlight {
+      background: var(--warning);
+      transform: translateY(-2px);
+    }
+
+    .q-marker {
+      position: absolute;
+      font-size: 0.7rem;
+      font-weight: 800;
+      font-family: var(--mono);
+      padding: 1px 6px;
+      border-radius: 999px;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .q-front {
+      top: -24px;
+      background: var(--success);
+    }
+
+    .q-rear {
+      bottom: -24px;
+      background: var(--accent);
+    }
+
+    /* Tower of Hanoi */
+    .hanoi-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-family: var(--mono);
+    }
+
+    .hanoi-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .hanoi-pegs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(160px, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 780px;
+    }
+
+    .peg-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .peg-area {
+      width: 100%;
+      height: 210px;
+      position: relative;
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      padding-bottom: 10px;
+    }
+
+    .peg-rod {
+      position: absolute;
+      bottom: 10px;
+      width: 10px;
+      height: 175px;
+      background: var(--border);
+      border-radius: 6px 6px 0 0;
+      z-index: 1;
+    }
+
+    .peg-base {
+      width: 92%;
+      height: 10px;
+      background: var(--text-muted);
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .peg-label {
+      margin-top: 6px;
+      font-weight: 800;
+      font-family: var(--mono);
+      font-size: 1rem;
+    }
+
+    .disk {
+      height: 22px;
+      border-radius: 7px;
+      z-index: 3;
+      margin-bottom: 2px;
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    /* Linked Lists */
+    .ll-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      padding: 12px 6px;
+    }
+
+    .ll-svg-host {
+      display: flex;
+      justify-content: center;
+      min-width: min-content;
+    }
+
+    /* Sparse Matrix */
+    .sparse-grid-wrap {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: start;
+      width: 100%;
+      max-width: 880px;
+    }
+
+    .matrix-box {
+      background: var(--surface);
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .matrix-box h3,
+    .triplet-box h3 {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+    }
+
+    .matrix-table {
+      border-collapse: collapse;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      width: 44px;
+      height: 44px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+    }
+
+    .matrix-table th {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .matrix-cell {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .matrix-cell:hover {
+      border-color: var(--primary);
+    }
+
+    .matrix-cell.nonzero {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      border-color: var(--primary);
+    }
+
+    .triplet-box {
+      background: var(--surface);
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      min-width: 260px;
+    }
+
+    .triplet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+    }
+
+    .triplet-table th,
+    .triplet-table td {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .triplet-table th {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    .memory-stats {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+      width: 100%;
+      max-width: 880px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+    }
+
+    /* SVG Trees */
+    .tree-svg {
+      width: 100%;
+      max-width: 860px;
+      height: auto;
+      min-height: 290px;
+      display: block;
+    }
+
+    .tree-edge {
+      stroke: var(--edge-stroke);
+      stroke-width: 2.5;
+      transition: stroke 0.2s;
+    }
+
+    .tree-node-circle {
+      fill: var(--node-fill);
+      stroke: var(--node-stroke);
+      stroke-width: 2.8;
+      transition: fill 0.2s, stroke 0.2s;
+    }
+
+    .tree-node-circle.visiting {
+      fill: var(--warning);
+      stroke: var(--warning);
+    }
+
+    .tree-node-circle.found {
+      fill: var(--success);
+      stroke: var(--success);
+    }
+
+    .tree-node-circle.rotated {
+      fill: var(--accent);
+      stroke: var(--accent);
+    }
+
+    .tree-node-text {
+      fill: var(--text);
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+
+    .tree-node-circle.visiting + .tree-node-text,
+    .tree-node-circle.found + .tree-node-text,
+    .tree-node-circle.rotated + .tree-node-text {
+      fill: #ffffff;
+    }
+
+    .bf-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--accent);
+      text-anchor: middle;
+    }
+
+    .avl-info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .info-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: var(--mono);
+    }
+
+    .traversal-output {
+      margin-top: 12px;
+      width: 100%;
+      max-width: 860px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.94rem;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 760px) {
+      .app-shell {
+        padding: 10px 10px 28px;
+      }
+      header {
+        padding: 12px 14px;
+      }
+      .nav-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+      }
+      .hanoi-pegs {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+      }
+      .peg-area {
+        height: 150px;
+      }
+      .peg-rod {
+        height: 125px;
+      }
+      .sparse-grid-wrap {
+        grid-template-columns: 1fr;
+      }
+      .stack-box {
+        width: 180px;
+      }
+      .marker-tag {
+        left: calc(100% + 6px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="brand">
+        <div class="brand-logo">DS</div>
+        <h1>DS Visualizer</h1>
+      </div>
+      <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle color theme">
+        🌙 Dark Mode
+      </button>
+    </header>
+
+    <nav class="nav-bar" id="navBar" role="tablist" aria-label="Data Structure Topics"></nav>
+
+    <div id="statusBar" class="status-bar info" role="status" aria-live="polite">
+      <span class="status-dot"></span>
+      <span id="statusText">Welcome to DS Visualizer! Choose an operation to begin.</span>
+    </div>
+
+    <main id="mainContent">
+      <!-- 1. STACK -->
+      <section id="panel-stack" class="topic-panel" data-topic="stack">
+        <div class="topic-header">
+          <h2>Stack (LIFO)</h2>
+          <p class="topic-desc">A linear Last-In, First-Out structure where insertions and removals happen only at the TOP (max 8 items).</p>
+        </div>
+        <div class="controls">
+          <input type="text" id="stackInput" placeholder="Enter number" aria-label="Stack value" />
+          <button type="button" class="btn btn-primary" id="stackPushBtn">Push</button>
+          <button type="button" class="btn" id="stackPopBtn">Pop</button>
+          <button type="button" class="btn" id="stackPeekBtn">Peek</button>
+          <button type="button" class="btn btn-danger" id="stackClearBtn">Clear</button>
+        </div>
+        <div class="visual-area" id="stackVisual"></div>
+        <div class="complexity-note">Time Complexity: Push O(1) | Pop O(1) | Peek O(1) | Space O(n)</div>
+      </section>
+
+      <!-- 2. QUEUE -->
+      <section id="panel-queue" class="topic-panel" data-topic="queue">
+        <div class="topic-header">
+          <h2>Queue (FIFO)</h2>
+          <p class="topic-desc">A linear First-In, First-Out structure where items enter at the REAR and leave from the FRONT (max 8 items).</p>
+        </div>
+        <div class="controls">
+          <input type="text" id="queueInput" placeholder="Enter number" aria-label="Queue value" />
+          <button type="button" class="btn btn-primary" id="queueEnqueueBtn">Enqueue</button>
+          <button type="button" class="btn" id="queueDequeueBtn">Dequeue</button>
+          <button type="button" class="btn" id="queueFrontBtn">Front</button>
+          <button type="button" class="btn btn-danger" id="queueClearBtn">Clear</button>
+        </div>
+        <div class="visual-area" id="queueVisual"></div>
+        <div class="complexity-note">Time Complexity: Enqueue O(1) | Dequeue O(1) | Front O(1) | Space O(n)</div>
+      </section>
+
+      <!-- 3. TOWER OF HANOI -->
+      <section id="panel-hanoi" class="topic-panel" data-topic="hanoi">
+        <div class="topic-header">
+          <h2>Tower of Hanoi</h2>
+          <p class="topic-desc">Classic recursive puzzle: move all disks from peg A to peg C without placing a larger disk onto a smaller one.</p>
+        </div>
+        <div class="controls">
+          <label for="hanoiDisksSelect">Disks (2–6):
+            <select id="hanoiDisksSelect">
+              <option value="2">2 Disks</option>
+              <option value="3" selected>3 Disks</option>
+              <option value="4">4 Disks</option>
+              <option value="5">5 Disks</option>
+              <option value="6">6 Disks</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-primary" id="hanoiAutoBtn">Auto Solve</button>
+          <button type="button" class="btn" id="hanoiStepBtn">Next Step</button>
+          <button type="button" class="btn btn-danger" id="hanoiResetBtn">Reset</button>
+        </div>
+        <div class="visual-area" id="hanoiVisual"></div>
+        <div class="complexity-note">Time Complexity: O(2^n) — Minimum moves required = 2^n - 1 | Space O(n)</div>
+      </section>
+
+      <!-- 4. SINGLY LINKED LIST -->
+      <section id="panel-singly" class="topic-panel" data-topic="singly">
+        <div class="topic-header">
+          <h2>Singly Linked List</h2>
+          <p class="topic-desc">A chain of [data | next] nodes connected by forward pointers ending at NULL.</p>
+        </div>
+        <div class="controls">
+          <input type="text" id="sllInput" placeholder="Enter number" aria-label="Singly linked list value" />
+          <button type="button" class="btn btn-primary" id="sllInsertHeadBtn">Insert Head</button>
+          <button type="button" class="btn btn-primary" id="sllInsertTailBtn">Insert Tail</button>
+          <button type="button" class="btn" id="sllDeleteHeadBtn">Delete Head</button>
+          <button type="button" class="btn" id="sllDeleteTailBtn">Delete Tail</button>
+          <button type="button" class="btn btn-danger" id="sllDeleteValBtn">Delete Value</button>
+          <button type="button" class="btn" id="sllSearchBtn">Search</button>
+        </div>
+        <div class="visual-area" id="sllVisual"></div>
+        <div class="complexity-note">Time Complexity: Insert/Delete Head O(1) | Insert/Delete Tail O(n) | Search/Delete Value O(n)</div>
+      </section>
+
+      <!-- 5. CIRCULAR LINKED LIST -->
+      <section id="panel-circular" class="topic-panel" data-topic="circular">
+        <div class="topic-header">
+          <h2>Circular Linked List</h2>
+          <p class="topic-desc">A linked list of [data | next] nodes where the last node's next pointer loops back to HEAD.</p>
+        </div>
+        <div class="controls">
+          <input type="text" id="cllInput" placeholder="Enter number" aria-label="Circular linked list value" />
+          <button type="button" class="btn btn-primary" id="cllInsertHeadBtn">Insert Head</button>
+          <button type="button" class="btn btn-primary" id="cllInsertTailBtn">Insert Tail</button>
+          <button type="button" class="btn" id="cllDeleteHeadBtn">Delete Head</button>
+          <button type="button" class="btn" id="cllDeleteTailBtn">Delete Tail</button>
+          <button type="button" class="btn btn-danger" id="cllDeleteValBtn">Delete Value</button>
+          <button type="button" class="btn" id="cllSearchBtn">Search</button>
+        </div>
+        <div class="visual-area" id="cllVisual"></div>
+        <div class="complexity-note">Time Complexity: Insert/Delete Head O(n) (or O(1) with tail pointer) | Search/Delete Value O(n)</div>
+      </section>
+
+      <!-- 6. SPARSE MATRIX -->
+      <section id="panel-sparse" class="topic-panel" data-topic="sparse">
+        <div class="topic-header">
+          <h2>Sparse Matrix (5×5 Triplet Representation)</h2>
+          <p class="topic-desc">Stores only non-zero entries as (row, col, value) triplets to save memory on mostly-zero matrices.</p>
+        </div>
+        <div class="controls">
+          <label>Row (0–4): <input type="number" id="sparseRow" class="sm-num" min="0" max="4" value="0" /></label>
+          <label>Col (0–4): <input type="number" id="sparseCol" class="sm-num" min="0" max="4" value="0" /></label>
+          <label>Value: <input type="text" id="sparseVal" class="sm-num" placeholder="e.g. 9" /></label>
+          <button type="button" class="btn btn-primary" id="sparseSetBtn">Set Cell</button>
+          <button type="button" class="btn" id="sparseRandomBtn">Random</button>
+          <button type="button" class="btn btn-danger" id="sparseClearBtn">Clear</button>
+        </div>
+        <div class="visual-area" id="sparseVisual"></div>
+        <div class="complexity-note">Time Complexity: Dense Access O(1) | Triplet Lookup O(k) | Space: O(3k) vs O(R×C)</div>
+      </section>
+
+      <!-- 7. BINARY TREE -->
+      <section id="panel-binary-tree" class="topic-panel" data-topic="binary-tree">
+        <div class="topic-header">
+          <h2>Binary Tree</h2>
+          <p class="topic-desc">Hierarchical tree where each node has at most two children; insertions fill level-by-level from left to right.</p>
+        </div>
+        <div class="controls">
+          <input type="text" id="btInput" placeholder="Enter number" aria-label="Binary tree value" />
+          <button type="button" class="btn btn-primary" id="btInsertBtn">Insert</button>
+          <button type="button" class="btn btn-danger" id="btDeleteBtn">Delete</button>
+          <button type="button" class="btn" id="btSearchBtn">Search</button>
+          <button type="button" class="btn" id="btClearBtn">Clear</button>
+        </div>
+        <div class="visual-area" id="btVisual"></div>
+        <div class="complexity-note">Time Complexity: Level-order Insert O(n) | Delete O(n) | Search O(n) | Space O(n)</div>
+      </section>
+
+      <!-- 8. BINARY SEARCH TREE -->
+      <section id="panel-bst" class="topic-panel" data-topic="bst">
+        <div class="topic-header">
+          <h2>Binary Search Tree (BST)</h2>
+          <p class="topic-desc">Ordered binary tree where left descendants are smaller and right descendants are larger than each node.</p>
+        </div>
+        <div class="controls">
+          <input type="text" id="bstInput" placeholder="Enter number" aria-label="BST value" />
+          <button type="button" class="btn btn-primary" id="bstInsertBtn">Insert</button>
+          <button type="button" class="btn btn-danger" id="bstDeleteBtn">Delete</button>
+          <button type="button" class="btn" id="bstSearchBtn">Search</button>
+          <button type="button" class="btn" id="bstSampleBtn">Sample</button>
+          <button type="button" class="btn" id="bstClearBtn">Clear</button>
+        </div>
+        <div class="visual-area" id="bstVisual"></div>
+        <div class="complexity-note">Time Complexity: Search/Insert/Delete Avg O(log n), Worst O(n) | Inorder yields sorted sequence</div>
+      </section>
+
+      <!-- 9. AVL TREE -->
+      <section id="panel-avl" class="topic-panel" data-topic="avl">
+        <div class="topic-header">
+          <h2>AVL Tree (Self-Balancing BST)</h2>
+          <p class="topic-desc">Height-balanced BST maintaining Balance Factor ∈ {-1, 0, +1} via LL, RR, LR, and RL rotations.</p>
+        </div>
+        <div class="controls">
+          <input type="text" id="avlInput" placeholder="Enter number" aria-label="AVL value" />
+          <button type="button" class="btn btn-primary" id="avlInsertBtn">Insert</button>
+          <button type="button" class="btn btn-danger" id="avlDeleteBtn">Delete</button>
+          <button type="button" class="btn" id="avlClearBtn">Clear</button>
+        </div>
+        <div class="visual-area" id="avlVisual"></div>
+        <div class="complexity-note">Time Complexity: Search O(log n) | Insert O(log n) | Delete O(log n) | Rotations O(1)</div>
+      </section>
+
+      <!-- 10. TRAVERSALS -->
+      <section id="panel-traversals" class="topic-panel" data-topic="traversals">
+        <div class="topic-header">
+          <h2>Tree Traversals</h2>
+          <p class="topic-desc">Animated node-by-node visits on a BST: Preorder (NLR), Inorder (LNR), Postorder (LRN), and Level-order (BFS).</p>
+        </div>
+        <div class="controls">
+          <input type="text" id="travInput" placeholder="Insert value (BST)" aria-label="Traversal tree insert value" />
+          <button type="button" class="btn" id="travInsertBtn">Insert Node</button>
+          <button type="button" class="btn btn-primary" id="travPreBtn">Preorder</button>
+          <button type="button" class="btn btn-primary" id="travInBtn">Inorder</button>
+          <button type="button" class="btn btn-primary" id="travPostBtn">Postorder</button>
+          <button type="button" class="btn btn-primary" id="travLevelBtn">Level-order</button>
+          <button type="button" class="btn" id="travSyncBstBtn">Use BST Tab</button>
+          <button type="button" class="btn" id="travResetBtn">Reset Sample</button>
+        </div>
+        <div class="visual-area" id="travVisual"></div>
+        <div class="complexity-note">Time Complexity: Preorder / Inorder / Postorder / Level-order = O(n) | Space O(h) or O(w)</div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========== GLOBAL HELPERS & NAVIGATION ========== */
+      const TOPICS = [
+        { id: "stack", label: "Stack" },
+        { id: "queue", label: "Queue" },
+        { id: "hanoi", label: "Tower of Hanoi" },
+        { id: "singly", label: "Singly Linked List" },
+        { id: "circular", label: "Circular Linked List" },
+        { id: "sparse", label: "Sparse Matrix" },
+        { id: "binary-tree", label: "Binary Tree" },
+        { id: "bst", label: "BST" },
+        { id: "avl", label: "AVL Tree" },
+        { id: "traversals", label: "Traversals" }
+      ];
+
+      const HASH_ALIASES = {
+        "sll": "singly",
+        "singly-linked-list": "singly",
+        "cll": "circular",
+        "circular-linked-list": "circular",
+        "sparse-matrix": "sparse",
+        "bt": "binary-tree",
+        "binarytree": "binary-tree",
+        "binary-search-tree": "bst",
+        "avl-tree": "avl",
+        "traversal": "traversals",
+        "tower-of-hanoi": "hanoi"
+      };
+
+      const statusBar = document.getElementById("statusBar");
+      const statusText = document.getElementById("statusText");
+      const navBar = document.getElementById("navBar");
+      const themeToggle = document.getElementById("themeToggle");
+
+      let activeTopic = "stack";
+      let uidCounter = 1;
+      const nextUid = () => uidCounter++;
+
+      // Animation cancellation tokens per topic
+      const animTokens = {};
+      function bumpToken(key) {
+        animTokens[key] = (animTokens[key] || 0) + 1;
+        return animTokens[key];
+      }
+      function sleep(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      function setStatus(message, type = "info") {
+        statusText.textContent = message;
+        statusBar.className = "status-bar " + type;
+      }
+
+      function parseNumericInput(inputEl, label = "value") {
+        const raw = inputEl.value.trim();
+        if (raw === "") {
+          setStatus(`Please enter a ${label}.`, "error");
+          return null;
+        }
+        if (!/^-?\d+(\.\d+)?$/.test(raw)) {
+          setStatus(`Invalid ${label}: "${raw}" is not a valid number.`, "error");
+          return null;
+        }
+        const num = Number(raw);
+        if (!Number.isFinite(num)) {
+          setStatus(`Number out of range.`, "error");
+          return null;
+        }
+        return num;
+      }
+
+      function bindEnterKey(inputEl, btnEl) {
+        inputEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            btnEl.click();
+          }
+        });
+      }
+
+      /* Theme Toggle */
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        themeToggle.textContent = theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+        try { localStorage.setItem("ds-theme", theme); } catch (_) {}
+      }
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem("ds-theme"); } catch (_) {}
+      if (!savedTheme && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        savedTheme = "dark";
+      }
+      applyTheme(savedTheme === "dark" ? "dark" : "light");
+      themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      /* Build Nav Tabs & Hash Routing */
+      TOPICS.forEach((t) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-tab";
+        btn.dataset.topic = t.id;
+        btn.textContent = t.label;
+        btn.setAttribute("role", "tab");
+        btn.addEventListener("click", () => switchTopic(t.id, true));
+        navBar.appendChild(btn);
+      });
+
+      function resolveTopicFromHash() {
+        const raw = window.location.hash.replace(/^#/, "").toLowerCase().trim();
+        if (!raw) return "stack";
+        if (TOPICS.some((t) => t.id === raw)) return raw;
+        if (HASH_ALIASES[raw]) return HASH_ALIASES[raw];
+        return "stack";
+      }
+
+      function switchTopic(topicId, updateHash) {
+        if (!TOPICS.some((t) => t.id === topicId)) topicId = "stack";
+        // Stop any running Hanoi auto-solve or traversal animations when leaving
+        if (activeTopic !== topicId) {
+          stopHanoiAuto();
+          bumpToken("singly");
+          bumpToken("circular");
+          bumpToken("binary-tree");
+          bumpToken("bst");
+          bumpToken("traversals");
+        }
+        activeTopic = topicId;
+
+        document.querySelectorAll(".nav-tab").forEach((b) => {
+          const isMatch = b.dataset.topic === topicId;
+          b.classList.toggle("active", isMatch);
+          b.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+        document.querySelectorAll(".topic-panel").forEach((p) => {
+          p.classList.toggle("active", p.dataset.topic === topicId);
+        });
+
+        if (updateHash && window.location.hash !== "#" + topicId) {
+          history.replaceState(null, "", "#" + topicId);
+        }
+        const label = TOPICS.find((t) => t.id === topicId).label;
+        setStatus(`Viewing ${label}.`, "info");
+      }
+
+      window.addEventListener("hashchange", () => {
+        switchTopic(resolveTopicFromHash(), false);
+      });
+
+      /* ========== 1. STACK ========== */
+      const STACK_MAX = 8;
+      let stackData = [];
+      let stackHighlightIdx = -1;
+      const stackInput = document.getElementById("stackInput");
+      const stackVisual = document.getElementById("stackVisual");
+
+      function renderStack() {
+        stackVisual.innerHTML = "";
+        const stage = document.createElement("div");
+        stage.className = "stack-stage";
+
+        const meta = document.createElement("div");
+        meta.className = "stack-meta";
+        meta.textContent = `Size: ${stackData.length} / ${STACK_MAX}`;
+        stage.appendChild(meta);
+
+        const box = document.createElement("div");
+        box.className = "stack-box";
+        if (stackData.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-msg";
+          empty.style.margin = "auto";
+          empty.textContent = "Stack is empty";
+          box.appendChild(empty);
+        } else {
+          stackData.forEach((val, idx) => {
+            const item = document.createElement("div");
+            item.className = "stack-item" + (idx === stackHighlightIdx ? " highlight" : "");
+            item.textContent = String(val);
+            if (idx === stackData.length - 1) {
+              const marker = document.createElement("span");
+              marker.className = "marker-tag";
+              marker.textContent = "TOP";
+              item.appendChild(marker);
+            }
+            box.appendChild(item);
+          });
+        }
+        stage.appendChild(box);
+        stackVisual.appendChild(stage);
+      }
+
+      document.getElementById("stackPushBtn").addEventListener("click", () => {
+        const val = parseNumericInput(stackInput, "number");
+        if (val === null) return;
+        if (stackData.length >= STACK_MAX) {
+          setStatus(`Stack Overflow! Maximum capacity (${STACK_MAX}) reached.`, "error");
+          return;
+        }
+        stackData.push(val);
+        stackHighlightIdx = stackData.length - 1;
+        stackInput.value = "";
+        renderStack();
+        setStatus(`Pushed ${val} onto Stack.`, "success");
+      });
+
+      document.getElementById("stackPopBtn").addEventListener("click", () => {
+        if (stackData.length === 0) {
+          setStatus("Stack Underflow! Cannot pop from an empty stack.", "error");
+          return;
+        }
+        const popped = stackData.pop();
+        stackHighlightIdx = -1;
+        renderStack();
+        setStatus(`Popped ${popped} from Stack.`, "success");
+      });
+
+      document.getElementById("stackPeekBtn").addEventListener("click", () => {
+        if (stackData.length === 0) {
+          setStatus("Stack Underflow! Stack is empty.", "warning");
+          return;
+        }
+        stackHighlightIdx = stackData.length - 1;
+        renderStack();
+        setStatus(`Peek: TOP element is ${stackData[stackData.length - 1]}.`, "info");
+      });
+
+      document.getElementById("stackClearBtn").addEventListener("click", () => {
+        stackData = [];
+        stackHighlightIdx = -1;
+        renderStack();
+        setStatus("Cleared Stack.", "info");
+      });
+      bindEnterKey(stackInput, document.getElementById("stackPushBtn"));
+
+      /* ========== 2. QUEUE ========== */
+      const QUEUE_MAX = 8;
+      let queueData = [];
+      let queueHighlightIdx = -1;
+      const queueInput = document.getElementById("queueInput");
+      const queueVisual = document.getElementById("queueVisual");
+
+      function renderQueue() {
+        queueVisual.innerHTML = "";
+        const stage = document.createElement("div");
+        stage.className = "queue-stage";
+
+        const meta = document.createElement("div");
+        meta.className = "stack-meta";
+        meta.textContent = `Size: ${queueData.length} / ${QUEUE_MAX}`;
+        stage.appendChild(meta);
+
+        const track = document.createElement("div");
+        track.className = "queue-track";
+        if (queueData.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-msg";
+          empty.style.margin = "auto";
+          empty.textContent = "Queue is empty";
+          track.appendChild(empty);
+        } else {
+          queueData.forEach((val, idx) => {
+            const item = document.createElement("div");
+            item.className = "queue-item" + (idx === queueHighlightIdx ? " highlight" : "");
+            item.textContent = String(val);
+            if (idx === 0) {
+              const f = document.createElement("span");
+              f.className = "q-marker q-front";
+              f.textContent = "FRONT";
+              item.appendChild(f);
+            }
+            if (idx === queueData.length - 1) {
+              const r = document.createElement("span");
+              r.className = "q-marker q-rear";
+              r.textContent = "REAR";
+              item.appendChild(r);
+            }
+            track.appendChild(item);
+          });
+        }
+        stage.appendChild(track);
+        queueVisual.appendChild(stage);
+      }
+
+      document.getElementById("queueEnqueueBtn").addEventListener("click", () => {
+        const val = parseNumericInput(queueInput, "number");
+        if (val === null) return;
+        if (queueData.length >= QUEUE_MAX) {
+          setStatus(`Queue Overflow! Maximum capacity (${QUEUE_MAX}) reached.`, "error");
+          return;
+        }
+        queueData.push(val);
+        queueHighlightIdx = queueData.length - 1;
+        queueInput.value = "";
+        renderQueue();
+        setStatus(`Enqueued ${val} at REAR.`, "success");
+      });
+
+      document.getElementById("queueDequeueBtn").addEventListener("click", () => {
+        if (queueData.length === 0) {
+          setStatus("Queue Underflow! Cannot dequeue from an empty queue.", "error");
+          return;
+        }
+        const removed = queueData.shift();
+        queueHighlightIdx = -1;
+        renderQueue();
+        setStatus(`Dequeued ${removed} from FRONT.`, "success");
+      });
+
+      document.getElementById("queueFrontBtn").addEventListener("click", () => {
+        if (queueData.length === 0) {
+          setStatus("Queue Underflow! Queue is empty.", "warning");
+          return;
+        }
+        queueHighlightIdx = 0;
+        renderQueue();
+        setStatus(`Front element is ${queueData[0]}.`, "info");
+      });
+
+      document.getElementById("queueClearBtn").addEventListener("click", () => {
+        queueData = [];
+        queueHighlightIdx = -1;
+        renderQueue();
+        setStatus("Cleared Queue.", "info");
+      });
+      bindEnterKey(queueInput, document.getElementById("queueEnqueueBtn"));
+
+      /* ========== 3. TOWER OF HANOI ========== */
+      const DISK_COLORS = ["#ef4444", "#f97316", "#eab308", "#10b981", "#3b82f6", "#8b5cf6"];
+      let hanoiN = 3;
+      let hanoiPegs = { A: [], B: [], C: [] };
+      let hanoiSteps = [];
+      let hanoiStepIdx = 0;
+      let hanoiTimer = null;
+
+      const hanoiDisksSelect = document.getElementById("hanoiDisksSelect");
+      const hanoiAutoBtn = document.getElementById("hanoiAutoBtn");
+      const hanoiStepBtn = document.getElementById("hanoiStepBtn");
+      const hanoiResetBtn = document.getElementById("hanoiResetBtn");
+      const hanoiVisual = document.getElementById("hanoiVisual");
+
+      function buildHanoiMoves(n, from, to, aux, out) {
+        if (n === 0) return;
+        buildHanoiMoves(n - 1, from, aux, to, out);
+        out.push([from, to]);
+        buildHanoiMoves(n - 1, aux, to, from, out);
+      }
+
+      function stopHanoiAuto() {
+        if (hanoiTimer) {
+          clearInterval(hanoiTimer);
+          hanoiTimer = null;
+          hanoiAutoBtn.textContent = "Auto Solve";
+        }
+      }
+
+      function resetHanoi(n) {
+        stopHanoiAuto();
+        hanoiN = n;
+        hanoiPegs = { A: [], B: [], C: [] };
+        for (let d = n; d >= 1; d--) hanoiPegs.A.push(d);
+        hanoiSteps = [];
+        buildHanoiMoves(n, "A", "C", "B", hanoiSteps);
+        hanoiStepIdx = 0;
+        renderHanoi();
+      }
+
+      function renderHanoi() {
+        const totalOptimal = Math.pow(2, hanoiN) - 1;
+        hanoiVisual.innerHTML = "";
+
+        const hdr = document.createElement("div");
+        hdr.className = "hanoi-header";
+        hdr.innerHTML = `
+          <span class="hanoi-badge">Moves: ${hanoiStepIdx} / ${totalOptimal}</span>
+          <span class="hanoi-badge">Formula: 2^${hanoiN} - 1 = ${totalOptimal}</span>
+        `;
+        hanoiVisual.appendChild(hdr);
+
+        const pegsGrid = document.createElement("div");
+        pegsGrid.className = "hanoi-pegs";
+
+        ["A", "B", "C"].forEach((pegName) => {
+          const col = document.createElement("div");
+          col.className = "peg-col";
+
+          const area = document.createElement("div");
+          area.className = "peg-area";
+
+          const rod = document.createElement("div");
+          rod.className = "peg-rod";
+          area.appendChild(rod);
+
+          const base = document.createElement("div");
+          base.className = "peg-base";
+          area.appendChild(base);
+
+          hanoiPegs[pegName].forEach((diskSize) => {
+            const disk = document.createElement("div");
+            disk.className = "disk";
+            const pct = 28 + (diskSize / hanoiN) * 60;
+            disk.style.width = pct + "%";
+            disk.style.background = DISK_COLORS[(diskSize - 1) % DISK_COLORS.length];
+            disk.textContent = String(diskSize);
+            area.appendChild(disk);
+          });
+
+          const lbl = document.createElement("div");
+          lbl.className = "peg-label";
+          lbl.textContent = `Peg ${pegName}`;
+
+          col.appendChild(area);
+          col.appendChild(lbl);
+          pegsGrid.appendChild(col);
+        });
+
+        hanoiVisual.appendChild(pegsGrid);
+      }
+
+      function advanceHanoiStep() {
+        if (hanoiStepIdx >= hanoiSteps.length) {
+          stopHanoiAuto();
+          setStatus(`Tower of Hanoi solved in ${hanoiStepIdx} moves (2^${hanoiN} - 1 = ${hanoiSteps.length})!`, "success");
+          return false;
+        }
+        const [from, to] = hanoiSteps[hanoiStepIdx];
+        const disk = hanoiPegs[from].pop();
+        hanoiPegs[to].push(disk);
+        hanoiStepIdx++;
+        renderHanoi();
+        if (hanoiStepIdx === hanoiSteps.length) {
+          stopHanoiAuto();
+          setStatus(`Solved! Moved disk ${disk} from ${from} to ${to}. Completed in ${hanoiStepIdx} moves (2^${hanoiN} - 1 = ${hanoiSteps.length}).`, "success");
+        } else {
+          setStatus(`Move ${hanoiStepIdx}/${hanoiSteps.length}: Moved disk ${disk} from ${from} to ${to}.`, "info");
+        }
+        return true;
+      }
+
+      hanoiDisksSelect.addEventListener("change", () => {
+        const n = Number(hanoiDisksSelect.value);
+        resetHanoi(n);
+        setStatus(`Tower of Hanoi reset with ${n} disks (${Math.pow(2, n) - 1} moves required).`, "info");
+      });
+
+      hanoiStepBtn.addEventListener("click", () => {
+        stopHanoiAuto();
+        advanceHanoiStep();
+      });
+
+      hanoiAutoBtn.addEventListener("click", () => {
+        if (hanoiTimer) {
+          stopHanoiAuto();
+          setStatus(`Auto Solve paused at move ${hanoiStepIdx}/${hanoiSteps.length}.`, "warning");
+          return;
+        }
+        if (hanoiStepIdx >= hanoiSteps.length) {
+          resetHanoi(hanoiN);
+        }
+        hanoiAutoBtn.textContent = "Pause";
+        const interval = hanoiN >= 5 ? 240 : 420;
+        advanceHanoiStep();
+        if (hanoiStepIdx < hanoiSteps.length) {
+          hanoiTimer = setInterval(() => {
+            if (!advanceHanoiStep()) stopHanoiAuto();
+          }, interval);
+        }
+      });
+
+      hanoiResetBtn.addEventListener("click", () => {
+        resetHanoi(Number(hanoiDisksSelect.value));
+        setStatus(`Tower of Hanoi reset with ${hanoiN} disks.`, "info");
+      });
+
+      /* ========== 4 & 5. SINGLY & CIRCULAR LINKED LISTS ========== */
+      function renderLinkedListSVG(container, nodes, isCircular, highlightIdx, foundIdx) {
+        container.innerHTML = "";
+        const wrap = document.createElement("div");
+        wrap.className = "ll-wrapper";
+        const host = document.createElement("div");
+        host.className = "ll-svg-host";
+
+        const NS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(NS, "svg");
+
+        if (nodes.length === 0) {
+          svg.setAttribute("width", "320");
+          svg.setAttribute("height", "110");
+          svg.setAttribute("viewBox", "0 0 320 110");
+          svg.innerHTML = `
+            <rect x="20" y="34" width="76" height="36" rx="8" fill="var(--primary)" />
+            <text x="58" y="52" fill="#fff" font-family="var(--mono)" font-weight="700" font-size="13" text-anchor="middle" dominant-baseline="central">HEAD</text>
+            <line x1="96" y1="52" x2="152" y2="52" stroke="var(--edge-stroke)" stroke-width="2.5" />
+            <polygon points="152,46 164,52 152,58" fill="var(--edge-stroke)" />
+            <rect x="166" y="34" width="84" height="36" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="2" />
+            <text x="208" y="52" fill="var(--text-muted)" font-family="var(--mono)" font-weight="700" font-size="13" text-anchor="middle" dominant-baseline="central">NULL</text>
+          `;
+          host.appendChild(svg);
+          wrap.appendChild(host);
+          container.appendChild(wrap);
+          return;
+        }
+
+        const nodeW = 104;
+        const nodeH = 44;
+        const gap = 36;
+        const startX = 28;
+        const y = 46;
+        const extraTailW = isCircular ? 36 : 96;
+        const totalW = startX + nodes.length * nodeW + (nodes.length - 1) * gap + extraTailW + 24;
+        const totalH = isCircular ? 148 : 114;
+
+        svg.setAttribute("width", String(totalW));
+        svg.setAttribute("height", String(totalH));
+        svg.setAttribute("viewBox", `0 0 ${totalW} ${totalH}`);
+
+        // HEAD label above first node
+        const headBadge = document.createElementNS(NS, "text");
+        headBadge.setAttribute("x", String(startX + nodeW / 2));
+        headBadge.setAttribute("y", "20");
+        headBadge.setAttribute("fill", "var(--success)");
+        headBadge.setAttribute("font-family", "var(--mono)");
+        headBadge.setAttribute("font-weight", "800");
+        headBadge.setAttribute("font-size", "12");
+        headBadge.setAttribute("text-anchor", "middle");
+        headBadge.textContent = "HEAD ↓";
+        svg.appendChild(headBadge);
+
+        nodes.forEach((val, idx) => {
+          const x = startX + idx * (nodeW + gap);
+          const isFound = idx === foundIdx;
+          const isVisit = idx === highlightIdx;
+          const strokeColor = isFound ? "var(--success)" : isVisit ? "var(--warning)" : "var(--primary)";
+          const fillColor = isFound ? "var(--success-soft)" : isVisit ? "var(--warning-soft)" : "var(--surface)";
+
+          // Outer box [data | next]
+          const rect = document.createElementNS(NS, "rect");
+          rect.setAttribute("x", String(x));
+          rect.setAttribute("y", String(y));
+          rect.setAttribute("width", String(nodeW));
+          rect.setAttribute("height", String(nodeH));
+          rect.setAttribute("rx", "8");
+          rect.setAttribute("fill", fillColor);
+          rect.setAttribute("stroke", strokeColor);
+          rect.setAttribute("stroke-width", isFound || isVisit ? "3" : "2.2");
+          svg.appendChild(rect);
+
+          // Divider line
+          const div = document.createElementNS(NS, "line");
+          div.setAttribute("x1", String(x + 64));
+          div.setAttribute("y1", String(y));
+          div.setAttribute("x2", String(x + 64));
+          div.setAttribute("y2", String(y + nodeH));
+          div.setAttribute("stroke", strokeColor);
+          div.setAttribute("stroke-width", "1.8");
+          svg.appendChild(div);
+
+          // Data text
+          const txt = document.createElementNS(NS, "text");
+          txt.setAttribute("x", String(x + 32));
+          txt.setAttribute("y", String(y + nodeH / 2));
+          txt.setAttribute("fill", "var(--text)");
+          txt.setAttribute("font-family", "var(--mono)");
+          txt.setAttribute("font-weight", "700");
+          txt.setAttribute("font-size", "14");
+          txt.setAttribute("text-anchor", "middle");
+          txt.setAttribute("dominant-baseline", "central");
+          txt.textContent = String(val);
+          svg.appendChild(txt);
+
+          // Next label
+          const nextTxt = document.createElementNS(NS, "text");
+          nextTxt.setAttribute("x", String(x + 84));
+          nextTxt.setAttribute("y", String(y + nodeH / 2));
+          nextTxt.setAttribute("fill", "var(--text-muted)");
+          nextTxt.setAttribute("font-family", "var(--mono)");
+          nextTxt.setAttribute("font-weight", "700");
+          nextTxt.setAttribute("font-size", "11");
+          nextTxt.setAttribute("text-anchor", "middle");
+          nextTxt.setAttribute("dominant-baseline", "central");
+          nextTxt.textContent = "next";
+          svg.appendChild(nextTxt);
+
+          // Forward arrow
+          if (idx < nodes.length - 1) {
+            const ax1 = x + nodeW;
+            const ax2 = x + nodeW + gap - 8;
+            const ay = y + nodeH / 2;
+            const line = document.createElementNS(NS, "line");
+            line.setAttribute("x1", String(ax1));
+            line.setAttribute("y1", String(ay));
+            line.setAttribute("x2", String(ax2));
+            line.setAttribute("y2", String(ay));
+            line.setAttribute("stroke", "var(--edge-stroke)");
+            line.setAttribute("stroke-width", "2.5");
+            svg.appendChild(line);
+
+            const arrow = document.createElementNS(NS, "polygon");
+            arrow.setAttribute("points", `${ax2},${ay - 5} ${ax2 + 8},${ay} ${ax2},${ay + 5}`);
+            arrow.setAttribute("fill", "var(--edge-stroke)");
+            svg.appendChild(arrow);
+          }
+        });
+
+        const lastX = startX + (nodes.length - 1) * (nodeW + gap);
+        if (!isCircular) {
+          const ax1 = lastX + nodeW;
+          const ax2 = ax1 + 26;
+          const ay = y + nodeH / 2;
+          const line = document.createElementNS(NS, "line");
+          line.setAttribute("x1", String(ax1));
+          line.setAttribute("y1", String(ay));
+          line.setAttribute("x2", String(ax2));
+          line.setAttribute("y2", String(ay));
+          line.setAttribute("stroke", "var(--edge-stroke)");
+          line.setAttribute("stroke-width", "2.5");
+          svg.appendChild(line);
+
+          const arrow = document.createElementNS(NS, "polygon");
+          arrow.setAttribute("points", `${ax2},${ay - 5} ${ax2 + 8},${ay} ${ax2},${ay + 5}`);
+          arrow.setAttribute("fill", "var(--edge-stroke)");
+          svg.appendChild(arrow);
+
+          const nullRect = document.createElementNS(NS, "rect");
+          nullRect.setAttribute("x", String(ax2 + 10));
+          nullRect.setAttribute("y", String(y + 4));
+          nullRect.setAttribute("width", "66");
+          nullRect.setAttribute("height", String(nodeH - 8));
+          nullRect.setAttribute("rx", "7");
+          nullRect.setAttribute("fill", "var(--surface)");
+          nullRect.setAttribute("stroke", "var(--border)");
+          nullRect.setAttribute("stroke-width", "2");
+          svg.appendChild(nullRect);
+
+          const nullTxt = document.createElementNS(NS, "text");
+          nullTxt.setAttribute("x", String(ax2 + 43));
+          nullTxt.setAttribute("y", String(y + nodeH / 2));
+          nullTxt.setAttribute("fill", "var(--text-muted)");
+          nullTxt.setAttribute("font-family", "var(--mono)");
+          nullTxt.setAttribute("font-weight", "700");
+          nullTxt.setAttribute("font-size", "12");
+          nullTxt.setAttribute("text-anchor", "middle");
+          nullTxt.setAttribute("dominant-baseline", "central");
+          nullTxt.textContent = "NULL";
+          svg.appendChild(nullTxt);
+        } else {
+          // Circular return path from last node's right edge back to HEAD node's left edge
+          const startBackX = lastX + nodeW;
+          const midY = y + nodeH / 2;
+          const loopBottomY = y + nodeH + 34;
+          const endBackX = startX;
+          const path = document.createElementNS(NS, "path");
+          path.setAttribute(
+            "d",
+            `M ${startBackX} ${midY} L ${startBackX + 20} ${midY} L ${startBackX + 20} ${loopBottomY} L ${endBackX - 18} ${loopBottomY} L ${endBackX - 18} ${midY} L ${endBackX - 6} ${midY}`
+          );
+          path.setAttribute("fill", "none");
+          path.setAttribute("stroke", "var(--accent)");
+          path.setAttribute("stroke-width", "2.5");
+          svg.appendChild(path);
+
+          const arrow = document.createElementNS(NS, "polygon");
+          arrow.setAttribute("points", `${endBackX - 8},${midY - 5} ${endBackX},${midY} ${endBackX - 8},${midY + 5}`);
+          arrow.setAttribute("fill", "var(--accent)");
+          svg.appendChild(arrow);
+
+          const lbl = document.createElementNS(NS, "text");
+          lbl.setAttribute("x", String((startBackX + endBackX) / 2));
+          lbl.setAttribute("y", String(loopBottomY + 16));
+          lbl.setAttribute("fill", "var(--accent)");
+          lbl.setAttribute("font-family", "var(--mono)");
+          lbl.setAttribute("font-weight", "700");
+          lbl.setAttribute("font-size", "11");
+          lbl.setAttribute("text-anchor", "middle");
+          lbl.textContent = "↻ points back to HEAD";
+          svg.appendChild(lbl);
+        }
+
+        host.appendChild(svg);
+        wrap.appendChild(host);
+        container.appendChild(wrap);
+      }
+
+      function setupLinkedListController(cfg) {
+        let list = [];
+        const input = document.getElementById(cfg.inputId);
+        const visual = document.getElementById(cfg.visualId);
+
+        function redraw(hi = -1, found = -1) {
+          renderLinkedListSVG(visual, list, cfg.circular, hi, found);
+        }
+
+        document.getElementById(cfg.insertHeadId).addEventListener("click", () => {
+          bumpToken(cfg.key);
+          const val = parseNumericInput(input, "number");
+          if (val === null) return;
+          list.unshift(val);
+          input.value = "";
+          redraw(0, -1);
+          setStatus(`Inserted ${val} at HEAD of ${cfg.name}.`, "success");
+        });
+
+        document.getElementById(cfg.insertTailId).addEventListener("click", () => {
+          bumpToken(cfg.key);
+          const val = parseNumericInput(input, "number");
+          if (val === null) return;
+          list.push(val);
+          input.value = "";
+          redraw(list.length - 1, -1);
+          setStatus(`Inserted ${val} at TAIL of ${cfg.name}.`, "success");
+        });
+
+        document.getElementById(cfg.deleteHeadId).addEventListener("click", () => {
+          bumpToken(cfg.key);
+          if (list.length === 0) {
+            setStatus(`${cfg.name} is empty! Nothing to delete from head.`, "error");
+            return;
+          }
+          const removed = list.shift();
+          redraw();
+          setStatus(`Deleted HEAD node (${removed}) from ${cfg.name}.`, "success");
+        });
+
+        document.getElementById(cfg.deleteTailId).addEventListener("click", () => {
+          bumpToken(cfg.key);
+          if (list.length === 0) {
+            setStatus(`${cfg.name} is empty! Nothing to delete from tail.`, "error");
+            return;
+          }
+          const removed = list.pop();
+          redraw();
+          setStatus(`Deleted TAIL node (${removed}) from ${cfg.name}.`, "success");
+        });
+
+        document.getElementById(cfg.deleteValId).addEventListener("click", () => {
+          bumpToken(cfg.key);
+          const val = parseNumericInput(input, "value to delete");
+          if (val === null) return;
+          const idx = list.indexOf(val);
+          if (idx === -1) {
+            redraw();
+            setStatus(`Value ${val} not found in ${cfg.name}.`, "warning");
+            return;
+          }
+          list.splice(idx, 1);
+          input.value = "";
+          redraw();
+          setStatus(`Deleted value ${val} (index ${idx}) from ${cfg.name}.`, "success");
+        });
+
+        document.getElementById(cfg.searchId).addEventListener("click", async () => {
+          const val = parseNumericInput(input, "value to search");
+          if (val === null) return;
+          if (list.length === 0) {
+            setStatus(`${cfg.name} is empty! Value ${val} not found.`, "warning");
+            return;
+          }
+          const token = bumpToken(cfg.key);
+          setStatus(`Searching for ${val} in ${cfg.name}...`, "info");
+          for (let i = 0; i < list.length; i++) {
+            if (animTokens[cfg.key] !== token) return;
+            redraw(i, -1);
+            setStatus(`Checking index ${i} (value = ${list[i]})...`, "info");
+            await sleep(420);
+            if (animTokens[cfg.key] !== token) return;
+            if (list[i] === val) {
+              redraw(-1, i);
+              setStatus(`Found ${val} at index ${i} in ${cfg.name}!`, "success");
+              return;
+            }
+          }
+          redraw();
+          setStatus(`Value ${val} not found in ${cfg.name}.`, "warning");
+        });
+
+        bindEnterKey(input, document.getElementById(cfg.insertTailId));
+        redraw();
+      }
+
+      setupLinkedListController({
+        key: "singly",
+        name: "Singly Linked List",
+        circular: false,
+        inputId: "sllInput",
+        visualId: "sllVisual",
+        insertHeadId: "sllInsertHeadBtn",
+        insertTailId: "sllInsertTailBtn",
+        deleteHeadId: "sllDeleteHeadBtn",
+        deleteTailId: "sllDeleteTailBtn",
+        deleteValId: "sllDeleteValBtn",
+        searchId: "sllSearchBtn"
+      });
+
+      setupLinkedListController({
+        key: "circular",
+        name: "Circular Linked List",
+        circular: true,
+        inputId: "cllInput",
+        visualId: "cllVisual",
+        insertHeadId: "cllInsertHeadBtn",
+        insertTailId: "cllInsertTailBtn",
+        deleteHeadId: "cllDeleteHeadBtn",
+        deleteTailId: "cllDeleteTailBtn",
+        deleteValId: "cllDeleteValBtn",
+        searchId: "cllSearchBtn"
+      });
+
+      /* ========== 6. SPARSE MATRIX ========== */
+      const SPARSE_SIZE = 5;
+      let sparseGrid = Array.from({ length: SPARSE_SIZE }, () => Array(SPARSE_SIZE).fill(0));
+      const sparseRowInput = document.getElementById("sparseRow");
+      const sparseColInput = document.getElementById("sparseCol");
+      const sparseValInput = document.getElementById("sparseVal");
+      const sparseVisual = document.getElementById("sparseVisual");
+
+      function seedSparseMatrix() {
+        sparseGrid = Array.from({ length: SPARSE_SIZE }, () => Array(SPARSE_SIZE).fill(0));
+        sparseGrid[0][2] = 7;
+        sparseGrid[1][4] = 12;
+        sparseGrid[3][1] = 5;
+        sparseGrid[4][3] = 9;
+      }
+
+      function renderSparseMatrix() {
+        sparseVisual.innerHTML = "";
+        const wrap = document.createElement("div");
+        wrap.className = "sparse-grid-wrap";
+
+        // 5x5 Matrix Panel
+        const mBox = document.createElement("div");
+        mBox.className = "matrix-box";
+        mBox.innerHTML = "<h3>5×5 Matrix (click cell to select)</h3>";
+        const mTable = document.createElement("table");
+        mTable.className = "matrix-table";
+
+        const thead = document.createElement("tr");
+        thead.innerHTML = "<th></th>" + [0, 1, 2, 3, 4].map((c) => `<th>C${c}</th>`).join("");
+        mTable.appendChild(thead);
+
+        const triplets = [];
+        for (let r = 0; r < SPARSE_SIZE; r++) {
+          const tr = document.createElement("tr");
+          const th = document.createElement("th");
+          th.textContent = `R${r}`;
+          tr.appendChild(th);
+          for (let c = 0; c < SPARSE_SIZE; c++) {
+            const v = sparseGrid[r][c];
+            if (v !== 0) triplets.push({ r, c, v });
+            const td = document.createElement("td");
+            td.className = "matrix-cell" + (v !== 0 ? " nonzero" : "");
+            td.textContent = String(v);
+            td.title = `Row ${r}, Col ${c}: ${v}`;
+            td.addEventListener("click", () => {
+              sparseRowInput.value = String(r);
+              sparseColInput.value = String(c);
+              sparseValInput.value = String(v);
+              setStatus(`Selected cell (${r}, ${c}) with value ${v}.`, "info");
+            });
+            tr.appendChild(td);
+          }
+          mTable.appendChild(tr);
+        }
+        mBox.appendChild(mTable);
+
+        // Triplet Table Panel
+        const tBox = document.createElement("div");
+        tBox.className = "triplet-box";
+        tBox.innerHTML = `<h3>Triplet Table (${triplets.length} non-zero)</h3>`;
+        const tTable = document.createElement("table");
+        tTable.className = "triplet-table";
+        tTable.innerHTML = "<thead><tr><th>Row</th><th>Col</th><th>Value</th></tr></thead>";
+        const tbody = document.createElement("tbody");
+        if (triplets.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="3" style="color:var(--text-muted)">All entries are 0</td></tr>';
+        } else {
+          triplets.forEach((t) => {
+            const row = document.createElement("tr");
+            row.innerHTML = `<td>${t.r}</td><td>${t.c}</td><td><strong>${t.v}</strong></td>`;
+            tbody.appendChild(row);
+          });
+        }
+        tTable.appendChild(tbody);
+        tBox.appendChild(tTable);
+
+        wrap.appendChild(mBox);
+        wrap.appendChild(tBox);
+        sparseVisual.appendChild(wrap);
+
+        // Memory saved stats (4 bytes per integer)
+        const totalCells = SPARSE_SIZE * SPARSE_SIZE; // 25
+        const fullUnits = totalCells;
+        const tripletUnits = triplets.length * 3;
+        const savedUnits = fullUnits - tripletUnits;
+        const savedPct = Math.round((savedUnits / fullUnits) * 100);
+
+        const stats = document.createElement("div");
+        stats.className = "memory-stats";
+        stats.innerHTML = `
+          <span>Full Matrix: ${fullUnits} ints (${fullUnits * 4} bytes)</span>
+          <span>Triplet Table: ${tripletUnits} ints (${tripletUnits * 4} bytes)</span>
+          <span style="color:${savedUnits >= 0 ? "var(--success)" : "var(--warning)"}">
+            ${savedUnits >= 0
+              ? `Memory Saved: ${savedUnits} ints (${savedUnits * 4} bytes, ${savedPct}%)`
+              : `Overhead: ${Math.abs(savedUnits)} ints (not sparse, > 8 non-zero)`}
+          </span>
+        `;
+        sparseVisual.appendChild(stats);
+      }
+
+      document.getElementById("sparseSetBtn").addEventListener("click", () => {
+        const rRaw = sparseRowInput.value.trim();
+        const cRaw = sparseColInput.value.trim();
+        if (!/^[0-4]$/.test(rRaw) || !/^[0-4]$/.test(cRaw)) {
+          setStatus("Row and Col must be integers between 0 and 4.", "error");
+          return;
+        }
+        const val = parseNumericInput(sparseValInput, "cell value");
+        if (val === null) return;
+        const r = Number(rRaw);
+        const c = Number(cRaw);
+        sparseGrid[r][c] = val;
+        renderSparseMatrix();
+        setStatus(`Set cell (${r}, ${c}) = ${val}.`, "success");
+      });
+
+      document.getElementById("sparseRandomBtn").addEventListener("click", () => {
+        sparseGrid = Array.from({ length: SPARSE_SIZE }, () => Array(SPARSE_SIZE).fill(0));
+        const count = 4 + Math.floor(Math.random() * 3); // 4..6 non-zero entries
+        let placed = 0;
+        while (placed < count) {
+          const r = Math.floor(Math.random() * SPARSE_SIZE);
+          const c = Math.floor(Math.random() * SPARSE_SIZE);
+          if (sparseGrid[r][c] === 0) {
+            sparseGrid[r][c] = 1 + Math.floor(Math.random() * 99);
+            placed++;
+          }
+        }
+        renderSparseMatrix();
+        setStatus(`Generated random 5×5 sparse matrix with ${count} non-zero entries.`, "success");
+      });
+
+      document.getElementById("sparseClearBtn").addEventListener("click", () => {
+        sparseGrid = Array.from({ length: SPARSE_SIZE }, () => Array(SPARSE_SIZE).fill(0));
+        renderSparseMatrix();
+        setStatus("Cleared Sparse Matrix (all zeros, 100% memory saved).", "info");
+      });
+      bindEnterKey(sparseValInput, document.getElementById("sparseSetBtn"));
+
+      /* ========== SHARED SVG TREE RENDERER ========== */
+      function renderTreeSVG(container, root, options = {}) {
+        const {
+          highlightIds = new Set(),
+          foundIds = new Set(),
+          rotatedIds = new Set(),
+          showBF = false,
+          emptyText = "Tree is empty"
+        } = options;
+
+        // Remove any previous SVG in container (keep extra elements if caller manages them)
+        const oldSvg = container.querySelector("svg.tree-svg");
+        if (oldSvg) oldSvg.remove();
+        const oldEmpty = container.querySelector(".empty-msg");
+        if (oldEmpty) oldEmpty.remove();
+
+        if (!root) {
+          const empty = document.createElement("div");
+          empty.className = "empty-msg";
+          empty.textContent = emptyText;
+          container.appendChild(empty);
+          return;
+        }
+
+        // Compute inorder ranks and depths for guaranteed overlap-free layout
+        const nodes = [];
+        let maxDepth = 0;
+        function assignInorder(node, depth) {
+          if (!node) return;
+          maxDepth = Math.max(maxDepth, depth);
+          assignInorder(node.left, depth + 1);
+          nodes.push({ node, depth, rank: nodes.length });
+          assignInorder(node.right, depth + 1);
+        }
+        assignInorder(root, 0);
+
+        const W = 840;
+        const nCount = nodes.length;
+        const gap = Math.min(92, Math.max(46, (W - 90) / Math.max(nCount, 1)));
+        const startX = (W - (nCount - 1) * gap) / 2;
+        const levelStep = maxDepth > 4 ? 60 : 72;
+        const H = Math.max(290, 68 + maxDepth * levelStep + 48);
+
+        const posMap = new Map();
+        nodes.forEach(({ node, depth, rank }) => {
+          posMap.set(node.id, {
+            x: startX + rank * gap,
+            y: 44 + depth * levelStep,
+            node
+          });
+        });
+
+        const NS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(NS, "svg");
+        svg.setAttribute("class", "tree-svg");
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+        // Edges first
+        nodes.forEach(({ node }) => {
+          const p = posMap.get(node.id);
+          [node.left, node.right].forEach((child) => {
+            if (!child) return;
+            const c = posMap.get(child.id);
+            const line = document.createElementNS(NS, "line");
+            line.setAttribute("class", "tree-edge");
+            line.setAttribute("x1", String(p.x));
+            line.setAttribute("y1", String(p.y));
+            line.setAttribute("x2", String(c.x));
+            line.setAttribute("y2", String(c.y));
+            svg.appendChild(line);
+          });
+        });
+
+        // Nodes
+        nodes.forEach(({ node }) => {
+          const p = posMap.get(node.id);
+          const circle = document.createElementNS(NS, "circle");
+          let cls = "tree-node-circle";
+          if (foundIds.has(node.id)) cls += " found";
+          else if (rotatedIds.has(node.id)) cls += " rotated";
+          else if (highlightIds.has(node.id)) cls += " visiting";
+
+          circle.setAttribute("class", cls);
+          circle.setAttribute("cx", String(p.x));
+          circle.setAttribute("cy", String(p.y));
+          circle.setAttribute("r", "21");
+          svg.appendChild(circle);
+
+          const text = document.createElementNS(NS, "text");
+          text.setAttribute("class", "tree-node-text");
+          text.setAttribute("x", String(p.x));
+          text.setAttribute("y", String(p.y));
+          text.textContent = String(node.val);
+          svg.appendChild(text);
+
+          if (showBF) {
+            const lh = node.left ? node.left.height : 0;
+            const rh = node.right ? node.right.height : 0;
+            const bf = lh - rh;
+            const bfTxt = document.createElementNS(NS, "text");
+            bfTxt.setAttribute("class", "bf-badge");
+            bfTxt.setAttribute("x", String(p.x));
+            bfTxt.setAttribute("y", String(p.y + 33));
+            bfTxt.textContent = `BF:${bf > 0 ? "+" + bf : bf}`;
+            svg.appendChild(bfTxt);
+          }
+        });
+
+        container.appendChild(svg);
+      }
+
+      /* ========== 7. BINARY TREE (LEVEL-ORDER) ========== */
+      let btRoot = null;
+      const btInput = document.getElementById("btInput");
+      const btVisual = document.getElementById("btVisual");
+
+      function btInsert(val) {
+        const newNode = { id: nextUid(), val, left: null, right: null };
+        if (!btRoot) {
+          btRoot = newNode;
+          return newNode;
+        }
+        const q = [btRoot];
+        while (q.length) {
+          const curr = q.shift();
+          if (!curr.left) { curr.left = newNode; return newNode; }
+          q.push(curr.left);
+          if (!curr.right) { curr.right = newNode; return newNode; }
+          q.push(curr.right);
+        }
+        return newNode;
+      }
+
+      function btDelete(val) {
+        if (!btRoot) return false;
+        if (!btRoot.left && !btRoot.right) {
+          if (btRoot.val === val) { btRoot = null; return true; }
+          return false;
+        }
+        let target = null;
+        let lastNode = null;
+        let lastParent = null;
+        const q = [{ node: btRoot, parent: null }];
+        while (q.length) {
+          const { node, parent } = q.shift();
+          if (node.val === val && !target) target = node;
+          lastNode = node;
+          lastParent = parent;
+          if (node.left) q.push({ node: node.left, parent: node });
+          if (node.right) q.push({ node: node.right, parent: node });
+        }
+        if (!target) return false;
+        target.val = lastNode.val;
+        if (lastParent) {
+          if (lastParent.right === lastNode) lastParent.right = null;
+          else lastParent.left = null;
+        } else {
+          btRoot = null;
+        }
+        return true;
+      }
+
+      function renderBT(opts = {}) {
+        renderTreeSVG(btVisual, btRoot, {
+          emptyText: "Binary Tree is empty. Insert a number to begin.",
+          ...opts
+        });
+      }
+
+      document.getElementById("btInsertBtn").addEventListener("click", () => {
+        bumpToken("binary-tree");
+        const val = parseNumericInput(btInput, "number");
+        if (val === null) return;
+        const node = btInsert(val);
+        btInput.value = "";
+        renderBT({ foundIds: new Set([node.id]) });
+        setStatus(`Inserted ${val} into Binary Tree (level-order).`, "success");
+      });
+
+      document.getElementById("btDeleteBtn").addEventListener("click", () => {
+        bumpToken("binary-tree");
+        const val = parseNumericInput(btInput, "value to delete");
+        if (val === null) return;
+        if (!btDelete(val)) {
+          setStatus(`Value ${val} not found in Binary Tree.`, "warning");
+          return;
+        }
+        btInput.value = "";
+        renderBT();
+        setStatus(`Deleted ${val} from Binary Tree.`, "success");
+      });
+
+      document.getElementById("btSearchBtn").addEventListener("click", async () => {
+        const val = parseNumericInput(btInput, "value to search");
+        if (val === null) return;
+        if (!btRoot) {
+          setStatus("Binary Tree is empty.", "warning");
+          return;
+        }
+        const token = bumpToken("binary-tree");
+        const q = [btRoot];
+        const visited = new Set();
+        while (q.length) {
+          if (animTokens["binary-tree"] !== token) return;
+          const curr = q.shift();
+          visited.add(curr.id);
+          renderBT({ highlightIds: new Set([curr.id]) });
+          setStatus(`Checking node ${curr.val}...`, "info");
+          await sleep(420);
+          if (animTokens["binary-tree"] !== token) return;
+          if (curr.val === val) {
+            renderBT({ foundIds: new Set([curr.id]) });
+            setStatus(`Found ${val} in Binary Tree!`, "success");
+            return;
+          }
+          if (curr.left) q.push(curr.left);
+          if (curr.right) q.push(curr.right);
+        }
+        renderBT();
+        setStatus(`Value ${val} not found in Binary Tree.`, "warning");
+      });
+
+      document.getElementById("btClearBtn").addEventListener("click", () => {
+        bumpToken("binary-tree");
+        btRoot = null;
+        renderBT();
+        setStatus("Cleared Binary Tree.", "info");
+      });
+      bindEnterKey(btInput, document.getElementById("btInsertBtn"));
+
+      /* ========== 8. BINARY SEARCH TREE ========== */
+      let bstRoot = null;
+      const bstInput = document.getElementById("bstInput");
+      const bstVisual = document.getElementById("bstVisual");
+
+      function bstInsertNode(root, val) {
+        if (!root) {
+          const n = { id: nextUid(), val, left: null, right: null };
+          return { root: n, inserted: n, duplicate: false };
+        }
+        let curr = root;
+        while (true) {
+          if (val === curr.val) return { root, inserted: null, duplicate: true };
+          if (val < curr.val) {
+            if (!curr.left) {
+              curr.left = { id: nextUid(), val, left: null, right: null };
+              return { root, inserted: curr.left, duplicate: false };
+            }
+            curr = curr.left;
+          } else {
+            if (!curr.right) {
+              curr.right = { id: nextUid(), val, left: null, right: null };
+              return { root, inserted: curr.right, duplicate: false };
+            }
+            curr = curr.right;
+          }
+        }
+      }
+
+      function bstDeleteNode(root, val) {
+        if (!root) return { root: null, deleted: false, caseDesc: "" };
+        if (val < root.val) {
+          const res = bstDeleteNode(root.left, val);
+          root.left = res.root;
+          return { root, deleted: res.deleted, caseDesc: res.caseDesc };
+        }
+        if (val > root.val) {
+          const res = bstDeleteNode(root.right, val);
+          root.right = res.root;
+          return { root, deleted: res.deleted, caseDesc: res.caseDesc };
+        }
+        // Found node
+        if (!root.left && !root.right) {
+          return { root: null, deleted: true, caseDesc: "leaf node" };
+        }
+        if (!root.left) {
+          return { root: root.right, deleted: true, caseDesc: "one right child" };
+        }
+        if (!root.right) {
+          return { root: root.left, deleted: true, caseDesc: "one left child" };
+        }
+        // Two children: inorder successor (min in right subtree)
+        let succ = root.right;
+        while (succ.left) succ = succ.left;
+        root.val = succ.val;
+        const res = bstDeleteNode(root.right, succ.val);
+        root.right = res.root;
+        return { root, deleted: true, caseDesc: `two children (replaced with inorder successor ${succ.val})` };
+      }
+
+      function renderBST(opts = {}) {
+        renderTreeSVG(bstVisual, bstRoot, {
+          emptyText: "BST is empty. Insert numbers or click Sample.",
+          ...opts
+        });
+      }
+
+      document.getElementById("bstInsertBtn").addEventListener("click", () => {
+        bumpToken("bst");
+        const val = parseNumericInput(bstInput, "number");
+        if (val === null) return;
+        const res = bstInsertNode(bstRoot, val);
+        if (res.duplicate) {
+          setStatus(`Duplicate value ${val} already exists in BST.`, "warning");
+          return;
+        }
+        bstRoot = res.root;
+        bstInput.value = "";
+        renderBST({ foundIds: new Set([res.inserted.id]) });
+        setStatus(`Inserted ${val} into BST.`, "success");
+      });
+
+      document.getElementById("bstDeleteBtn").addEventListener("click", () => {
+        bumpToken("bst");
+        const val = parseNumericInput(bstInput, "value to delete");
+        if (val === null) return;
+        const res = bstDeleteNode(bstRoot, val);
+        if (!res.deleted) {
+          setStatus(`Value ${val} not found in BST.`, "warning");
+          return;
+        }
+        bstRoot = res.root;
+        bstInput.value = "";
+        renderBST();
+        setStatus(`Deleted ${val} from BST (${res.caseDesc}).`, "success");
+      });
+
+      document.getElementById("bstSearchBtn").addEventListener("click", async () => {
+        const val = parseNumericInput(bstInput, "value to search");
+        if (val === null) return;
+        if (!bstRoot) {
+          setStatus("BST is empty.", "warning");
+          return;
+        }
+        const token = bumpToken("bst");
+        const pathIds = new Set();
+        let curr = bstRoot;
+        while (curr) {
+          if (animTokens["bst"] !== token) return;
+          pathIds.add(curr.id);
+          renderBST({ highlightIds: pathIds });
+          setStatus(`Comparing ${val} with ${curr.val}...`, "info");
+          await sleep(450);
+          if (animTokens["bst"] !== token) return;
+          if (val === curr.val) {
+            renderBST({ highlightIds: pathIds, foundIds: new Set([curr.id]) });
+            setStatus(`Found ${val} in BST!`, "success");
+            return;
+          }
+          curr = val < curr.val ? curr.left : curr.right;
+        }
+        renderBST({ highlightIds: pathIds });
+        setStatus(`Value ${val} not found in BST.`, "warning");
+      });
+
+      document.getElementById("bstSampleBtn").addEventListener("click", () => {
+        bumpToken("bst");
+        bstRoot = null;
+        [50, 30, 70, 20, 40, 60, 80].forEach((v) => {
+          bstRoot = bstInsertNode(bstRoot, v).root;
+        });
+        renderBST();
+        setStatus("Loaded sample BST [50, 30, 70, 20, 40, 60, 80].", "info");
+      });
+
+      document.getElementById("bstClearBtn").addEventListener("click", () => {
+        bumpToken("bst");
+        bstRoot = null;
+        renderBST();
+        setStatus("Cleared BST.", "info");
+      });
+      bindEnterKey(bstInput, document.getElementById("bstInsertBtn"));
+
+      /* ========== 9. AVL TREE ========== */
+      let avlRoot = null;
+      let avlLastRotation = "None (Tree Balanced)";
+      const avlInput = document.getElementById("avlInput");
+      const avlVisual = document.getElementById("avlVisual");
+
+      function avlH(n) { return n ? n.height : 0; }
+      function avlUpdateH(n) { n.height = 1 + Math.max(avlH(n.left), avlH(n.right)); }
+      function avlBF(n) { return n ? avlH(n.left) - avlH(n.right) : 0; }
+
+      function rightRotate(y) {
+        const x = y.left;
+        const T2 = x.right;
+        x.right = y;
+        y.left = T2;
+        avlUpdateH(y);
+        avlUpdateH(x);
+        return x;
+      }
+
+      function leftRotate(x) {
+        const y = x.right;
+        const T2 = y.left;
+        y.left = x;
+        x.right = T2;
+        avlUpdateH(x);
+        avlUpdateH(y);
+        return y;
+      }
+
+      function avlInsertRec(node, val, ctx) {
+        if (!node) {
+          const n = { id: nextUid(), val, left: null, right: null, height: 1 };
+          ctx.insertedId = n.id;
+          return n;
+        }
+        if (val < node.val) {
+          node.left = avlInsertRec(node.left, val, ctx);
+        } else if (val > node.val) {
+          node.right = avlInsertRec(node.right, val, ctx);
+        } else {
+          ctx.duplicate = true;
+          return node;
+        }
+
+        avlUpdateH(node);
+        const bf = avlBF(node);
+
+        // LL Case -> Right Rotation
+        if (bf > 1 && val < node.left.val) {
+          ctx.rotations.push(`LL imbalance at ${node.val}: Right Rotation`);
+          const newRoot = rightRotate(node);
+          ctx.rotatedIds.add(newRoot.id);
+          return newRoot;
+        }
+        // RR Case -> Left Rotation
+        if (bf < -1 && val > node.right.val) {
+          ctx.rotations.push(`RR imbalance at ${node.val}: Left Rotation`);
+          const newRoot = leftRotate(node);
+          ctx.rotatedIds.add(newRoot.id);
+          return newRoot;
+        }
+        // LR Case -> Left then Right Rotation
+        if (bf > 1 && val > node.left.val) {
+          ctx.rotations.push(`LR imbalance at ${node.val}: Left-Right (LR) Rotation`);
+          node.left = leftRotate(node.left);
+          const newRoot = rightRotate(node);
+          ctx.rotatedIds.add(newRoot.id);
+          return newRoot;
+        }
+        // RL Case -> Right then Left Rotation
+        if (bf < -1 && val < node.right.val) {
+          ctx.rotations.push(`RL imbalance at ${node.val}: Right-Left (RL) Rotation`);
+          node.right = rightRotate(node.right);
+          const newRoot = leftRotate(node);
+          ctx.rotatedIds.add(newRoot.id);
+          return newRoot;
+        }
+        return node;
+      }
+
+      function avlDeleteRec(node, val, ctx) {
+        if (!node) return null;
+        if (val < node.val) {
+          node.left = avlDeleteRec(node.left, val, ctx);
+        } else if (val > node.val) {
+          node.right = avlDeleteRec(node.right, val, ctx);
+        } else {
+          ctx.deleted = true;
+          if (!node.left || !node.right) {
+            node = node.left || node.right;
+          } else {
+            let succ = node.right;
+            while (succ.left) succ = succ.left;
+            node.val = succ.val;
+            node.right = avlDeleteRec(node.right, succ.val, { deleted: false, rotations: [], rotatedIds: ctx.rotatedIds });
+          }
+        }
+        if (!node) return null;
+
+        avlUpdateH(node);
+        const bf = avlBF(node);
+
+        // LL -> Right Rotation
+        if (bf > 1 && avlBF(node.left) >= 0) {
+          ctx.rotations.push(`LL imbalance at ${node.val}: Right Rotation`);
+          const newRoot = rightRotate(node);
+          ctx.rotatedIds.add(newRoot.id);
+          return newRoot;
+        }
+        // LR -> Left-Right Rotation
+        if (bf > 1 && avlBF(node.left) < 0) {
+          ctx.rotations.push(`LR imbalance at ${node.val}: Left-Right (LR) Rotation`);
+          node.left = leftRotate(node.left);
+          const newRoot = rightRotate(node);
+          ctx.rotatedIds.add(newRoot.id);
+          return newRoot;
+        }
+        // RR -> Left Rotation
+        if (bf < -1 && avlBF(node.right) <= 0) {
+          ctx.rotations.push(`RR imbalance at ${node.val}: Left Rotation`);
+          const newRoot = leftRotate(node);
+          ctx.rotatedIds.add(newRoot.id);
+          return newRoot;
+        }
+        // RL -> Right-Left Rotation
+        if (bf < -1 && avlBF(node.right) > 0) {
+          ctx.rotations.push(`RL imbalance at ${node.val}: Right-Left (RL) Rotation`);
+          node.right = rightRotate(node.right);
+          const newRoot = leftRotate(node);
+          ctx.rotatedIds.add(newRoot.id);
+          return newRoot;
+        }
+        return node;
+      }
+
+      function renderAVL(opts = {}) {
+        avlVisual.innerHTML = "";
+        const infoRow = document.createElement("div");
+        infoRow.className = "avl-info-row";
+        infoRow.innerHTML = `
+          <span class="info-pill">Tree Height: ${avlH(avlRoot)}</span>
+          <span class="info-pill" id="avlRotationBadge">Last Rotation: ${avlLastRotation}</span>
+        `;
+        avlVisual.appendChild(infoRow);
+        renderTreeSVG(avlVisual, avlRoot, {
+          showBF: true,
+          emptyText: "AVL Tree is empty. Insert numbers (e.g. 10, 20, 30) to see rotations.",
+          ...opts
+        });
+      }
+
+      document.getElementById("avlInsertBtn").addEventListener("click", () => {
+        const val = parseNumericInput(avlInput, "number");
+        if (val === null) return;
+        const ctx = { duplicate: false, insertedId: null, rotations: [], rotatedIds: new Set() };
+        avlRoot = avlInsertRec(avlRoot, val, ctx);
+        if (ctx.duplicate) {
+          setStatus(`Duplicate value ${val} already exists in AVL Tree.`, "warning");
+          return;
+        }
+        avlInput.value = "";
+        if (ctx.rotations.length > 0) {
+          avlLastRotation = ctx.rotations.join(" | ");
+          renderAVL({ foundIds: new Set([ctx.insertedId]), rotatedIds: ctx.rotatedIds });
+          setStatus(`Inserted ${val} — ${avlLastRotation} performed!`, "success");
+        } else {
+          avlLastRotation = "None (Tree Balanced)";
+          renderAVL({ foundIds: new Set([ctx.insertedId]) });
+          setStatus(`Inserted ${val} into AVL Tree (balanced, no rotation needed).`, "success");
+        }
+      });
+
+      document.getElementById("avlDeleteBtn").addEventListener("click", () => {
+        const val = parseNumericInput(avlInput, "value to delete");
+        if (val === null) return;
+        const ctx = { deleted: false, rotations: [], rotatedIds: new Set() };
+        avlRoot = avlDeleteRec(avlRoot, val, ctx);
+        if (!ctx.deleted) {
+          setStatus(`Value ${val} not found in AVL Tree.`, "warning");
+          return;
+        }
+        avlInput.value = "";
+        if (ctx.rotations.length > 0) {
+          avlLastRotation = ctx.rotations.join(" | ");
+          renderAVL({ rotatedIds: ctx.rotatedIds });
+          setStatus(`Deleted ${val} — ${avlLastRotation} performed!`, "success");
+        } else {
+          avlLastRotation = "None (Tree Balanced)";
+          renderAVL();
+          setStatus(`Deleted ${val} from AVL Tree (balanced).`, "success");
+        }
+      });
+
+      document.getElementById("avlClearBtn").addEventListener("click", () => {
+        avlRoot = null;
+        avlLastRotation = "None (Tree Balanced)";
+        renderAVL();
+        setStatus("Cleared AVL Tree.", "info");
+      });
+      bindEnterKey(avlInput, document.getElementById("avlInsertBtn"));
+
+      /* ========== 10. TRAVERSALS ========== */
+      let travRoot = null;
+      let travResultTitle = "Sequence";
+      let travSequence = [];
+      const travInput = document.getElementById("travInput");
+      const travVisual = document.getElementById("travVisual");
+
+      function cloneTree(node) {
+        if (!node) return null;
+        return {
+          id: nextUid(),
+          val: node.val,
+          left: cloneTree(node.left),
+          right: cloneTree(node.right)
+        };
+      }
+
+      function seedTraversalTree() {
+        travRoot = null;
+        [50, 30, 70, 20, 40, 60, 80].forEach((v) => {
+          travRoot = bstInsertNode(travRoot, v).root;
+        });
+        travResultTitle = "Sequence";
+        travSequence = [];
+      }
+
+      function renderTraversals(opts = {}) {
+        travVisual.innerHTML = "";
+        renderTreeSVG(travVisual, travRoot, {
+          emptyText: "Tree is empty. Insert nodes or click Reset Sample.",
+          ...opts
+        });
+        const out = document.createElement("div");
+        out.className = "traversal-output";
+        out.id = "travResultBox";
+        out.textContent = travSequence.length
+          ? `${travResultTitle}: ${travSequence.join(" → ")}`
+          : "Click Preorder, Inorder, Postorder, or Level-order to animate traversal.";
+        travVisual.appendChild(out);
+      }
+
+      function getTraversalOrder(mode) {
+        const order = [];
+        if (!travRoot) return order;
+        if (mode === "Preorder") {
+          (function dfs(n) {
+            if (!n) return;
+            order.push(n);
+            dfs(n.left);
+            dfs(n.right);
+          })(travRoot);
+        } else if (mode === "Inorder") {
+          (function dfs(n) {
+            if (!n) return;
+            dfs(n.left);
+            order.push(n);
+            dfs(n.right);
+          })(travRoot);
+        } else if (mode === "Postorder") {
+          (function dfs(n) {
+            if (!n) return;
+            dfs(n.left);
+            dfs(n.right);
+            order.push(n);
+          })(travRoot);
+        } else if (mode === "Level-order") {
+          const q = [travRoot];
+          while (q.length) {
+            const c = q.shift();
+            order.push(c);
+            if (c.left) q.push(c.left);
+            if (c.right) q.push(c.right);
+          }
+        }
+        return order;
+      }
+
+      async function runTraversal(mode) {
+        if (!travRoot) {
+          setStatus("Tree is empty! Insert nodes or Reset Sample first.", "warning");
+          return;
+        }
+        const token = bumpToken("traversals");
+        const order = getTraversalOrder(mode);
+        travResultTitle = mode;
+        travSequence = [];
+        const visitedIds = new Set();
+
+        setStatus(`Running ${mode} traversal...`, "info");
+        for (let i = 0; i < order.length; i++) {
+          if (animTokens["traversals"] !== token) return;
+          const node = order[i];
+          travSequence.push(node.val);
+          renderTraversals({
+            foundIds: new Set(visitedIds),
+            highlightIds: new Set([node.id])
+          });
+          setStatus(`${mode} visiting ${node.val} (${i + 1}/${order.length})`, "info");
+          await sleep(420);
+          if (animTokens["traversals"] !== token) return;
+          visitedIds.add(node.id);
+        }
+        renderTraversals({ foundIds: visitedIds });
+        setStatus(`${mode} complete: ${travSequence.join(", ")}`, "success");
+      }
+
+      document.getElementById("travInsertBtn").addEventListener("click", () => {
+        bumpToken("traversals");
+        const val = parseNumericInput(travInput, "number");
+        if (val === null) return;
+        const res = bstInsertNode(travRoot, val);
+        if (res.duplicate) {
+          setStatus(`Duplicate value ${val} already in tree.`, "warning");
+          return;
+        }
+        travRoot = res.root;
+        travInput.value = "";
+        travSequence = [];
+        renderTraversals({ foundIds: new Set([res.inserted.id]) });
+        setStatus(`Inserted ${val} into Traversal BST.`, "success");
+      });
+
+      document.getElementById("travPreBtn").addEventListener("click", () => runTraversal("Preorder"));
+      document.getElementById("travInBtn").addEventListener("click", () => runTraversal("Inorder"));
+      document.getElementById("travPostBtn").addEventListener("click", () => runTraversal("Postorder"));
+      document.getElementById("travLevelBtn").addEventListener("click", () => runTraversal("Level-order"));
+
+      document.getElementById("travSyncBstBtn").addEventListener("click", () => {
+        bumpToken("traversals");
+        if (!bstRoot) {
+          setStatus("BST Tab tree is currently empty.", "warning");
+          return;
+        }
+        travRoot = cloneTree(bstRoot);
+        travSequence = [];
+        renderTraversals();
+        setStatus("Copied tree from BST tab for traversal.", "success");
+      });
+
+      document.getElementById("travResetBtn").addEventListener("click", () => {
+        bumpToken("traversals");
+        seedTraversalTree();
+        renderTraversals();
+        setStatus("Reset Traversals to sample BST [50, 30, 70, 20, 40, 60, 80].", "info");
+      });
+      bindEnterKey(travInput, document.getElementById("travInsertBtn"));
+
+      /* ========== INITIALIZE ALL VIEWS ========== */
+      renderStack();
+      renderQueue();
+      resetHanoi(3);
+      seedSparseMatrix();
+      renderSparseMatrix();
+      renderBT();
+      renderBST();
+      renderAVL();
+      seedTraversalTree();
+      renderTraversals();
+
+      switchTopic(resolveTopicFromHash(), false);
+    })();
+  </script>
+</body>
+</html>
