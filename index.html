@@ -6,86 +6,115 @@
   <title>DS Visualizer</title>
   <style>
     :root {
-      --bg: #f4f6fb;
-      --surface: #ffffff;
-      --surface-alt: #eef2f8;
-      --border: #d7dfec;
-      --text: #182235;
-      --text-muted: #5a6780;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: rgba(37, 99, 235, 0.12);
-      --accent: #7c3aed;
+      --bg: #f1f5fb;
+      --bg-glow-1: rgba(79, 70, 229, 0.12);
+      --bg-glow-2: rgba(14, 165, 233, 0.12);
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --surface-alt: #f6f8fc;
+      --surface-elevated: #ffffff;
+      --border: rgba(148, 163, 184, 0.28);
+      --border-strong: rgba(100, 116, 139, 0.35);
+      --text: #0f172a;
+      --text-muted: #526077;
+      --primary: #4f46e5;
+      --primary-2: #0ea5e9;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.11);
+      --accent: #9333ea;
+      --accent-soft: rgba(147, 51, 234, 0.12);
       --success: #059669;
       --success-soft: rgba(5, 150, 105, 0.12);
       --warning: #d97706;
       --warning-soft: rgba(217, 119, 6, 0.14);
-      --danger: #dc2626;
-      --danger-soft: rgba(220, 38, 38, 0.12);
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.11);
       --node-fill: #ffffff;
-      --node-stroke: #2563eb;
+      --node-stroke: #4f46e5;
       --edge-stroke: #94a3b8;
-      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
-      --radius: 12px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 18px 45px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+      --radius-sm: 11px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-alt: #1b2640;
-      --border: #2a3958;
-      --text: #e2e8f0;
+      --bg: #070b14;
+      --bg-glow-1: rgba(99, 102, 241, 0.18);
+      --bg-glow-2: rgba(14, 165, 233, 0.14);
+      --surface: rgba(15, 23, 42, 0.78);
+      --surface-solid: #0f172a;
+      --surface-alt: #131c31;
+      --surface-elevated: #17223b;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
       --text-muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #60a5fa;
-      --primary-soft: rgba(59, 130, 246, 0.18);
-      --accent: #a78bfa;
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.16);
-      --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.16);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.16);
-      --node-fill: #1e293b;
-      --node-stroke: #60a5fa;
+      --primary: #6366f1;
+      --primary-2: #38bdf8;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.18);
+      --accent: #c084fc;
+      --accent-soft: rgba(192, 132, 252, 0.18);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.16);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.16);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.16);
+      --node-fill: #162036;
+      --node-stroke: #818cf8;
       --edge-stroke: #475569;
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       font-family: var(--sans);
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(900px 500px at 8% -8%, var(--bg-glow-1), transparent 65%),
+        radial-gradient(800px 520px at 95% 4%, var(--bg-glow-2), transparent 60%);
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: background-color 0.35s var(--ease), color 0.3s var(--ease);
+      -webkit-font-smoothing: antialiased;
     }
 
     .app-shell {
-      max-width: 1180px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 16px 18px 36px;
+      padding: 18px 22px 42px;
     }
 
     /* Header */
     header {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 20px;
+      gap: 14px;
+      padding: 12px 20px;
       background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+      transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
     }
 
     .brand {
@@ -95,95 +124,175 @@
     }
 
     .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #fff;
       display: grid;
       place-items: center;
       font-weight: 800;
       font-family: var(--mono);
       font-size: 0.95rem;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.32);
       flex-shrink: 0;
     }
 
-    header h1 {
+    .brand-text h1 {
       margin: 0;
-      font-size: 1.35rem;
-      letter-spacing: -0.02em;
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .theme-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
+      gap: 7px;
+      padding: 8px 15px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
       color: var(--text);
-      font-size: 0.875rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s var(--ease), border-color 0.2s, background 0.2s;
     }
 
     .theme-btn:hover {
       border-color: var(--primary);
+      transform: translateY(-1px);
     }
 
-    /* Navigation Tabs */
+    .theme-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Studio Layout: Sidebar Rail + Main Stage */
+    .workspace {
+      display: grid;
+      grid-template-columns: 235px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Navigation Rail */
     .nav-bar {
+      position: sticky;
+      top: 84px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 8px;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px;
       background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-group-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 4px 10px 6px;
     }
 
     .nav-tab {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.875rem;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.22s var(--ease);
       white-space: nowrap;
+      position: relative;
+    }
+
+    .nav-tab .tab-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: all 0.22s var(--ease);
     }
 
     .nav-tab:hover {
       background: var(--surface-alt);
       color: var(--text);
+      transform: translateX(2px);
     }
 
     .nav-tab.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), #6366f1);
       color: #ffffff;
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+      transform: translateX(0);
     }
 
-    /* Status Line */
+    .nav-tab.active .tab-num {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+    }
+
+    /* Right Content Column */
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Status Pill Banner */
     .status-bar {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 16px;
-      border-radius: 10px;
+      gap: 11px;
+      padding: 11px 16px;
+      border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--surface);
-      margin-bottom: 14px;
-      font-size: 0.94rem;
+      backdrop-filter: blur(14px);
+      font-size: 0.92rem;
       font-weight: 600;
-      min-height: 44px;
-      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      min-height: 46px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s var(--ease);
     }
 
     .status-dot {
@@ -191,151 +300,182 @@
       height: 10px;
       border-radius: 50%;
       background: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-soft);
       flex-shrink: 0;
+      transition: all 0.25s var(--ease);
     }
 
     .status-bar.info {
-      background: var(--primary-soft);
-      border-color: var(--primary);
+      background: var(--surface);
+      border-color: rgba(79, 70, 229, 0.32);
     }
 
     .status-bar.success {
       background: var(--success-soft);
-      border-color: var(--success);
+      border-color: rgba(5, 150, 105, 0.45);
       color: var(--success);
     }
-    .status-bar.success .status-dot { background: var(--success); }
+    .status-bar.success .status-dot {
+      background: var(--success);
+      box-shadow: 0 0 0 4px var(--success-soft);
+    }
 
     .status-bar.warning {
       background: var(--warning-soft);
-      border-color: var(--warning);
+      border-color: rgba(217, 119, 6, 0.45);
       color: var(--warning);
     }
-    .status-bar.warning .status-dot { background: var(--warning); }
+    .status-bar.warning .status-dot {
+      background: var(--warning);
+      box-shadow: 0 0 0 4px var(--warning-soft);
+    }
 
     .status-bar.error {
       background: var(--danger-soft);
-      border-color: var(--danger);
+      border-color: rgba(225, 29, 72, 0.45);
       color: var(--danger);
     }
-    .status-bar.error .status-dot { background: var(--danger); }
+    .status-bar.error .status-dot {
+      background: var(--danger);
+      box-shadow: 0 0 0 4px var(--danger-soft);
+    }
 
     /* Topic Card */
     .topic-panel {
       display: none;
       background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
     }
 
     .topic-panel.active {
       display: block;
+      animation: panelEnter 0.32s var(--ease);
+    }
+
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .topic-header {
-      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 16px;
     }
 
     .topic-header h2 {
-      margin: 0 0 4px;
-      font-size: 1.35rem;
+      margin: 0;
+      font-size: 1.48rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
     }
 
     .topic-desc {
       margin: 0;
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
-    /* Controls */
+    /* Controls Toolbar */
     .controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      padding: 12px;
+      padding: 12px 14px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 16px;
+      border-radius: 14px;
+      margin-bottom: 18px;
     }
 
     .controls label {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--text-muted);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     input[type="text"],
     input[type="number"],
     select {
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-family: var(--sans);
-      min-width: 120px;
+      font-weight: 500;
+      min-width: 132px;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
 
     input.sm-num {
-      width: 72px;
-      min-width: 72px;
+      width: 74px;
+      min-width: 74px;
+      text-align: center;
+      font-family: var(--mono);
     }
 
     input:focus,
     select:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
+      box-shadow: 0 0 0 3.5px var(--primary-soft);
     }
 
     button.btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.08s, background 0.15s, border-color 0.15s;
+      transition: transform 0.16s var(--ease), background 0.18s, border-color 0.18s, box-shadow 0.18s;
     }
 
     button.btn:hover:not(:disabled) {
       border-color: var(--primary);
       background: var(--primary-soft);
+      transform: translateY(-1px);
     }
 
     button.btn:active:not(:disabled) {
-      transform: translateY(1px);
+      transform: scale(0.97);
     }
 
     button.btn:disabled {
-      opacity: 0.5;
+      opacity: 0.48;
       cursor: not-allowed;
     }
 
     button.btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), #6366f1);
       color: #ffffff;
-      border-color: var(--primary);
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.26);
     }
 
     button.btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-      border-color: var(--primary-hover);
+      background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.36);
     }
 
     button.btn-danger {
       color: var(--danger);
-      border-color: rgba(220, 38, 38, 0.35);
+      border-color: rgba(225, 29, 72, 0.35);
     }
 
     button.btn-danger:hover:not(:disabled) {
@@ -343,37 +483,76 @@
       border-color: var(--danger);
     }
 
-    /* Visual Area */
+    /* Visual Canvas */
     .visual-area {
       background: var(--surface-alt);
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 18px;
-      min-height: 280px;
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 18px;
+      min-height: 310px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       overflow-x: auto;
       position: relative;
+      transition: background-color 0.3s var(--ease);
     }
 
     .empty-msg {
       color: var(--text-muted);
       font-style: italic;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       text-align: center;
+      padding: 14px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
     }
 
     .complexity-note {
-      margin-top: 14px;
-      padding: 10px 14px;
-      border-radius: 8px;
+      margin-top: 16px;
+      padding: 11px 16px;
+      border-radius: 11px;
       background: var(--surface-alt);
+      border: 1px solid var(--border);
       border-left: 4px solid var(--primary);
       font-family: var(--mono);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
+    }
+
+    /* Capacity Meter */
+    .cap-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-solid);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .cap-bar {
+      width: 90px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .cap-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      transition: width 0.3s var(--ease);
     }
 
     /* Stack Visual */
@@ -381,66 +560,64 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
       width: 100%;
     }
 
-    .stack-meta {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
     .stack-box {
-      width: 220px;
-      min-height: 310px;
-      border: 3px solid var(--border);
+      width: 232px;
+      min-height: 320px;
+      border: 3px solid var(--border-strong);
       border-top: none;
-      border-radius: 0 0 12px 12px;
-      padding: 10px;
+      border-radius: 0 0 16px 16px;
+      padding: 12px;
       display: flex;
       flex-direction: column-reverse;
-      gap: 6px;
-      background: var(--surface);
+      gap: 7px;
+      background: var(--surface-solid);
+      box-shadow: inset 0 -10px 24px rgba(15, 23, 42, 0.04);
       position: relative;
     }
 
     .stack-item {
-      height: 32px;
-      border-radius: 7px;
-      background: var(--primary);
+      height: 33px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), #6366f1);
       color: #fff;
       font-family: var(--mono);
       font-weight: 700;
+      font-size: 0.94rem;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      transition: transform 0.2s, background 0.2s;
-      animation: popIn 0.2s ease;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+      transition: transform 0.25s var(--ease), background 0.25s;
+      animation: springIn 0.28s var(--ease);
     }
 
     .stack-item.highlight {
-      background: var(--warning);
-      transform: scale(1.03);
+      background: linear-gradient(135deg, var(--warning), #f97316);
+      transform: scale(1.04);
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.35);
     }
 
     .marker-tag {
       position: absolute;
-      left: calc(100% + 12px);
+      left: calc(100% + 14px);
       background: var(--accent);
       color: #fff;
       font-size: 0.72rem;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 3px 10px;
       border-radius: 999px;
       white-space: nowrap;
       font-family: var(--mono);
+      box-shadow: 0 4px 12px rgba(147, 51, 234, 0.28);
+      animation: fadeSlideLeft 0.24s var(--ease);
     }
 
-    .marker-tag::before {
-      content: "← ";
-    }
+    .marker-tag::before { content: "← "; }
 
     /* Queue Visual */
     .queue-stage {
@@ -448,30 +625,31 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .queue-track {
       display: flex;
       align-items: center;
-      gap: 8px;
-      min-height: 92px;
-      padding: 28px 14px 28px;
-      border-top: 3px solid var(--border);
-      border-bottom: 3px solid var(--border);
-      background: var(--surface);
-      border-radius: 8px;
-      min-width: 280px;
+      gap: 10px;
+      min-height: 112px;
+      padding: 32px 18px;
+      border-top: 3px solid var(--border-strong);
+      border-bottom: 3px solid var(--border-strong);
+      background: var(--surface-solid);
+      border-radius: 14px;
+      min-width: 300px;
       max-width: 100%;
       overflow-x: auto;
+      box-shadow: var(--shadow-sm);
     }
 
     .queue-item {
-      min-width: 56px;
-      height: 48px;
-      padding: 0 10px;
-      border-radius: 8px;
-      background: var(--primary);
+      min-width: 60px;
+      height: 50px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #fff;
       font-family: var(--mono);
       font-weight: 700;
@@ -479,73 +657,75 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      animation: popIn 0.2s ease;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+      animation: springIn 0.28s var(--ease);
+      transition: transform 0.25s var(--ease), background 0.25s;
       flex-shrink: 0;
     }
 
     .queue-item.highlight {
-      background: var(--warning);
-      transform: translateY(-2px);
+      background: linear-gradient(135deg, var(--warning), #f97316);
+      transform: translateY(-3px) scale(1.04);
     }
 
     .q-marker {
       position: absolute;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       font-family: var(--mono);
-      padding: 1px 6px;
+      padding: 2px 8px;
       border-radius: 999px;
       color: #fff;
       white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
     }
 
-    .q-front {
-      top: -24px;
-      background: var(--success);
-    }
-
-    .q-rear {
-      bottom: -24px;
-      background: var(--accent);
-    }
+    .q-front { top: -27px; background: var(--success); }
+    .q-rear { bottom: -27px; background: var(--accent); }
 
     /* Tower of Hanoi */
     .hanoi-header {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 10px;
       align-items: center;
       justify-content: center;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       font-weight: 700;
       font-family: var(--mono);
     }
 
     .hanoi-badge {
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: var(--surface);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
+      box-shadow: var(--shadow-sm);
     }
 
     .hanoi-pegs {
       display: grid;
-      grid-template-columns: repeat(3, minmax(160px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(3, minmax(170px, 1fr));
+      gap: 18px;
       width: 100%;
-      max-width: 780px;
+      max-width: 820px;
     }
 
     .peg-col {
       display: flex;
       flex-direction: column;
       align-items: center;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px 10px;
+      box-shadow: var(--shadow-sm);
     }
 
     .peg-area {
       width: 100%;
-      height: 210px;
+      height: 205px;
       position: relative;
       display: flex;
       flex-direction: column-reverse;
@@ -556,33 +736,38 @@
     .peg-rod {
       position: absolute;
       bottom: 10px;
-      width: 10px;
-      height: 175px;
-      background: var(--border);
+      width: 11px;
+      height: 170px;
+      background: linear-gradient(90deg, #94a3b8, #cbd5e1, #94a3b8);
       border-radius: 6px 6px 0 0;
       z-index: 1;
     }
 
+    [data-theme="dark"] .peg-rod {
+      background: linear-gradient(90deg, #334155, #64748b, #334155);
+    }
+
     .peg-base {
       width: 92%;
-      height: 10px;
+      height: 11px;
       background: var(--text-muted);
-      border-radius: 6px;
+      border-radius: 999px;
       z-index: 2;
     }
 
     .peg-label {
-      margin-top: 6px;
+      margin-top: 8px;
       font-weight: 800;
       font-family: var(--mono);
-      font-size: 1rem;
+      font-size: 0.96rem;
+      color: var(--text);
     }
 
     .disk {
-      height: 22px;
-      border-radius: 7px;
+      height: 23px;
+      border-radius: 9px;
       z-index: 3;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
       color: #fff;
       font-family: var(--mono);
       font-size: 0.78rem;
@@ -590,8 +775,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-      transition: all 0.2s ease;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22), inset 0 2px 3px rgba(255, 255, 255, 0.35);
+      animation: diskDrop 0.24s var(--ease);
     }
 
     /* Linked Lists */
@@ -611,28 +796,29 @@
     .sparse-grid-wrap {
       display: grid;
       grid-template-columns: auto 1fr;
-      gap: 24px;
+      gap: 22px;
       align-items: start;
       width: 100%;
-      max-width: 880px;
+      max-width: 900px;
     }
 
-    .matrix-box {
-      background: var(--surface);
-      padding: 14px;
-      border-radius: 10px;
+    .matrix-box,
+    .triplet-box {
+      background: var(--surface-solid);
+      padding: 16px;
+      border-radius: 14px;
       border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
 
     .matrix-box h3,
     .triplet-box h3 {
-      margin: 0 0 10px;
-      font-size: 0.96rem;
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
     }
 
-    .matrix-table {
-      border-collapse: collapse;
-    }
+    .matrix-table { border-collapse: separate; border-spacing: 5px; }
 
     .matrix-table th,
     .matrix-table td {
@@ -640,51 +826,47 @@
       height: 44px;
       text-align: center;
       font-family: var(--mono);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .matrix-table th {
       color: var(--text-muted);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
+      font-weight: 700;
     }
 
     .matrix-cell {
       border: 1px solid var(--border);
       background: var(--surface-alt);
       cursor: pointer;
-      border-radius: 6px;
-      transition: background 0.15s, transform 0.1s;
+      border-radius: 9px;
+      transition: transform 0.16s var(--ease), background 0.18s, border-color 0.18s;
     }
 
     .matrix-cell:hover {
       border-color: var(--primary);
+      transform: scale(1.06);
     }
 
     .matrix-cell.nonzero {
-      background: var(--primary-soft);
+      background: linear-gradient(135deg, var(--primary-soft), rgba(14, 165, 233, 0.15));
       color: var(--primary);
       font-weight: 800;
       border-color: var(--primary);
     }
 
-    .triplet-box {
-      background: var(--surface);
-      padding: 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      min-width: 260px;
-    }
+    .triplet-box { min-width: 260px; }
 
     .triplet-table {
       width: 100%;
       border-collapse: collapse;
       font-family: var(--mono);
-      font-size: 0.88rem;
+      font-size: 0.87rem;
     }
 
     .triplet-table th,
     .triplet-table td {
-      padding: 6px 10px;
+      padding: 7px 10px;
       border-bottom: 1px solid var(--border);
       text-align: center;
     }
@@ -692,66 +874,75 @@
     .triplet-table th {
       background: var(--surface-alt);
       color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
     }
 
     .memory-stats {
-      margin-top: 14px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      background: var(--surface);
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--surface-solid);
       border: 1px solid var(--border);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       width: 100%;
-      max-width: 880px;
+      max-width: 900px;
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
+      align-items: center;
       justify-content: space-between;
+      box-shadow: var(--shadow-sm);
     }
 
     /* SVG Trees */
     .tree-svg {
       width: 100%;
-      max-width: 860px;
+      max-width: 880px;
       height: auto;
-      min-height: 290px;
+      min-height: 295px;
       display: block;
     }
 
     .tree-edge {
       stroke: var(--edge-stroke);
-      stroke-width: 2.5;
-      transition: stroke 0.2s;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      transition: stroke 0.25s;
     }
 
     .tree-node-circle {
       fill: var(--node-fill);
       stroke: var(--node-stroke);
       stroke-width: 2.8;
-      transition: fill 0.2s, stroke 0.2s;
+      filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.12));
+      transition: fill 0.25s var(--ease), stroke 0.25s var(--ease), transform 0.25s var(--ease);
     }
 
     .tree-node-circle.visiting {
       fill: var(--warning);
       stroke: var(--warning);
+      filter: drop-shadow(0 0 12px rgba(217, 119, 6, 0.5));
     }
 
     .tree-node-circle.found {
       fill: var(--success);
       stroke: var(--success);
+      filter: drop-shadow(0 0 12px rgba(5, 150, 105, 0.45));
     }
 
     .tree-node-circle.rotated {
       fill: var(--accent);
       stroke: var(--accent);
+      filter: drop-shadow(0 0 12px rgba(147, 51, 234, 0.45));
     }
 
     .tree-node-text {
       fill: var(--text);
       font-family: var(--mono);
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       text-anchor: middle;
       dominant-baseline: central;
       pointer-events: none;
@@ -766,7 +957,7 @@
     .bf-badge {
       font-family: var(--mono);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       fill: var(--accent);
       text-anchor: middle;
     }
@@ -775,70 +966,85 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       width: 100%;
       justify-content: center;
     }
 
     .info-pill {
-      padding: 4px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
-      background: var(--surface);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 700;
       font-family: var(--mono);
+      box-shadow: var(--shadow-sm);
     }
 
     .traversal-output {
-      margin-top: 12px;
+      margin-top: 14px;
       width: 100%;
-      max-width: 860px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: var(--surface);
+      max-width: 880px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       font-family: var(--mono);
       font-size: 0.94rem;
       font-weight: 700;
       word-break: break-word;
+      box-shadow: var(--shadow-sm);
     }
 
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.9); }
-      to { opacity: 1; transform: scale(1); }
+    @keyframes springIn {
+      from { opacity: 0; transform: scale(0.86) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    @media (max-width: 760px) {
-      .app-shell {
-        padding: 10px 10px 28px;
-      }
-      header {
-        padding: 12px 14px;
+    @keyframes diskDrop {
+      from { opacity: 0; transform: translateY(-10px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeSlideLeft {
+      from { opacity: 0; transform: translateX(6px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
       }
       .nav-bar {
-        flex-wrap: nowrap;
+        position: static;
+        flex-direction: row;
         overflow-x: auto;
+        padding: 8px;
       }
-      .hanoi-pegs {
-        grid-template-columns: 1fr;
-        max-width: 340px;
+      .nav-group-label {
+        display: none;
       }
-      .peg-area {
-        height: 150px;
+      .nav-tab {
+        width: auto;
+        flex-shrink: 0;
       }
-      .peg-rod {
-        height: 125px;
+      .nav-tab:hover {
+        transform: none;
       }
-      .sparse-grid-wrap {
-        grid-template-columns: 1fr;
-      }
-      .stack-box {
-        width: 180px;
-      }
-      .marker-tag {
-        left: calc(100% + 6px);
-      }
+    }
+
+    @media (max-width: 720px) {
+      .app-shell { padding: 10px 10px 28px; }
+      header { padding: 11px 14px; top: 8px; }
+      .brand-sub { display: none; }
+      .topic-panel { padding: 16px; }
+      .hanoi-pegs { grid-template-columns: 1fr; max-width: 340px; }
+      .peg-area { height: 150px; }
+      .peg-rod { height: 125px; }
+      .sparse-grid-wrap { grid-template-columns: 1fr; }
+      .stack-box { width: 185px; }
+      .marker-tag { left: calc(100% + 7px); }
     }
   </style>
 </head>
@@ -847,206 +1053,217 @@
     <header>
       <div class="brand">
         <div class="brand-logo">DS</div>
-        <h1>DS Visualizer</h1>
+        <div class="brand-text">
+          <h1>DS Visualizer</h1>
+          <div class="brand-sub">Interactive Data Structures &amp; Algorithms Studio</div>
+        </div>
       </div>
-      <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle color theme">
-        🌙 Dark Mode
-      </button>
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle color theme">
+          🌙 Dark Mode
+        </button>
+      </div>
     </header>
 
-    <nav class="nav-bar" id="navBar" role="tablist" aria-label="Data Structure Topics"></nav>
+    <div class="workspace">
+      <nav class="nav-bar" id="navBar" role="tablist" aria-label="Data Structure Topics">
+        <div class="nav-group-label">Data Structures</div>
+      </nav>
 
-    <div id="statusBar" class="status-bar info" role="status" aria-live="polite">
-      <span class="status-dot"></span>
-      <span id="statusText">Welcome to DS Visualizer! Choose an operation to begin.</span>
+      <div class="stage-col">
+        <div id="statusBar" class="status-bar info" role="status" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="statusText">Welcome to DS Visualizer! Choose an operation to begin.</span>
+        </div>
+
+        <main id="mainContent">
+          <!-- 1. STACK -->
+          <section id="panel-stack" class="topic-panel" data-topic="stack">
+            <div class="topic-header">
+              <h2>Stack (LIFO)</h2>
+              <p class="topic-desc">A linear Last-In, First-Out structure where insertions and removals happen only at the TOP (max 8 items).</p>
+            </div>
+            <div class="controls">
+              <input type="text" id="stackInput" placeholder="Enter number" aria-label="Stack value" />
+              <button type="button" class="btn btn-primary" id="stackPushBtn">Push</button>
+              <button type="button" class="btn" id="stackPopBtn">Pop</button>
+              <button type="button" class="btn" id="stackPeekBtn">Peek</button>
+              <button type="button" class="btn btn-danger" id="stackClearBtn">Clear</button>
+            </div>
+            <div class="visual-area" id="stackVisual"></div>
+            <div class="complexity-note">Time Complexity: Push O(1) | Pop O(1) | Peek O(1) | Space O(n)</div>
+          </section>
+
+          <!-- 2. QUEUE -->
+          <section id="panel-queue" class="topic-panel" data-topic="queue">
+            <div class="topic-header">
+              <h2>Queue (FIFO)</h2>
+              <p class="topic-desc">A linear First-In, First-Out structure where items enter at the REAR and leave from the FRONT (max 8 items).</p>
+            </div>
+            <div class="controls">
+              <input type="text" id="queueInput" placeholder="Enter number" aria-label="Queue value" />
+              <button type="button" class="btn btn-primary" id="queueEnqueueBtn">Enqueue</button>
+              <button type="button" class="btn" id="queueDequeueBtn">Dequeue</button>
+              <button type="button" class="btn" id="queueFrontBtn">Front</button>
+              <button type="button" class="btn btn-danger" id="queueClearBtn">Clear</button>
+            </div>
+            <div class="visual-area" id="queueVisual"></div>
+            <div class="complexity-note">Time Complexity: Enqueue O(1) | Dequeue O(1) | Front O(1) | Space O(n)</div>
+          </section>
+
+          <!-- 3. TOWER OF HANOI -->
+          <section id="panel-hanoi" class="topic-panel" data-topic="hanoi">
+            <div class="topic-header">
+              <h2>Tower of Hanoi</h2>
+              <p class="topic-desc">Classic recursive puzzle: move all disks from peg A to peg C without placing a larger disk onto a smaller one.</p>
+            </div>
+            <div class="controls">
+              <label for="hanoiDisksSelect">Disks (2–6):
+                <select id="hanoiDisksSelect">
+                  <option value="2">2 Disks</option>
+                  <option value="3" selected>3 Disks</option>
+                  <option value="4">4 Disks</option>
+                  <option value="5">5 Disks</option>
+                  <option value="6">6 Disks</option>
+                </select>
+              </label>
+              <button type="button" class="btn btn-primary" id="hanoiAutoBtn">Auto Solve</button>
+              <button type="button" class="btn" id="hanoiStepBtn">Next Step</button>
+              <button type="button" class="btn btn-danger" id="hanoiResetBtn">Reset</button>
+            </div>
+            <div class="visual-area" id="hanoiVisual"></div>
+            <div class="complexity-note">Time Complexity: O(2^n) — Minimum moves required = 2^n - 1 | Space O(n)</div>
+          </section>
+
+          <!-- 4. SINGLY LINKED LIST -->
+          <section id="panel-singly" class="topic-panel" data-topic="singly">
+            <div class="topic-header">
+              <h2>Singly Linked List</h2>
+              <p class="topic-desc">A chain of [data | next] nodes connected by forward pointers ending at NULL.</p>
+            </div>
+            <div class="controls">
+              <input type="text" id="sllInput" placeholder="Enter number" aria-label="Singly linked list value" />
+              <button type="button" class="btn btn-primary" id="sllInsertHeadBtn">Insert Head</button>
+              <button type="button" class="btn btn-primary" id="sllInsertTailBtn">Insert Tail</button>
+              <button type="button" class="btn" id="sllDeleteHeadBtn">Delete Head</button>
+              <button type="button" class="btn" id="sllDeleteTailBtn">Delete Tail</button>
+              <button type="button" class="btn btn-danger" id="sllDeleteValBtn">Delete Value</button>
+              <button type="button" class="btn" id="sllSearchBtn">Search</button>
+            </div>
+            <div class="visual-area" id="sllVisual"></div>
+            <div class="complexity-note">Time Complexity: Insert/Delete Head O(1) | Insert/Delete Tail O(n) | Search/Delete Value O(n)</div>
+          </section>
+
+          <!-- 5. CIRCULAR LINKED LIST -->
+          <section id="panel-circular" class="topic-panel" data-topic="circular">
+            <div class="topic-header">
+              <h2>Circular Linked List</h2>
+              <p class="topic-desc">A linked list of [data | next] nodes where the last node's next pointer loops back to HEAD.</p>
+            </div>
+            <div class="controls">
+              <input type="text" id="cllInput" placeholder="Enter number" aria-label="Circular linked list value" />
+              <button type="button" class="btn btn-primary" id="cllInsertHeadBtn">Insert Head</button>
+              <button type="button" class="btn btn-primary" id="cllInsertTailBtn">Insert Tail</button>
+              <button type="button" class="btn" id="cllDeleteHeadBtn">Delete Head</button>
+              <button type="button" class="btn" id="cllDeleteTailBtn">Delete Tail</button>
+              <button type="button" class="btn btn-danger" id="cllDeleteValBtn">Delete Value</button>
+              <button type="button" class="btn" id="cllSearchBtn">Search</button>
+            </div>
+            <div class="visual-area" id="cllVisual"></div>
+            <div class="complexity-note">Time Complexity: Insert/Delete Head O(n) (or O(1) with tail pointer) | Search/Delete Value O(n)</div>
+          </section>
+
+          <!-- 6. SPARSE MATRIX -->
+          <section id="panel-sparse" class="topic-panel" data-topic="sparse">
+            <div class="topic-header">
+              <h2>Sparse Matrix (5×5 Triplet Representation)</h2>
+              <p class="topic-desc">Stores only non-zero entries as (row, col, value) triplets to save memory on mostly-zero matrices.</p>
+            </div>
+            <div class="controls">
+              <label>Row (0–4): <input type="number" id="sparseRow" class="sm-num" min="0" max="4" value="0" /></label>
+              <label>Col (0–4): <input type="number" id="sparseCol" class="sm-num" min="0" max="4" value="0" /></label>
+              <label>Value: <input type="text" id="sparseVal" class="sm-num" placeholder="e.g. 9" /></label>
+              <button type="button" class="btn btn-primary" id="sparseSetBtn">Set Cell</button>
+              <button type="button" class="btn" id="sparseRandomBtn">Random</button>
+              <button type="button" class="btn btn-danger" id="sparseClearBtn">Clear</button>
+            </div>
+            <div class="visual-area" id="sparseVisual"></div>
+            <div class="complexity-note">Time Complexity: Dense Access O(1) | Triplet Lookup O(k) | Space: O(3k) vs O(R×C)</div>
+          </section>
+
+          <!-- 7. BINARY TREE -->
+          <section id="panel-binary-tree" class="topic-panel" data-topic="binary-tree">
+            <div class="topic-header">
+              <h2>Binary Tree</h2>
+              <p class="topic-desc">Hierarchical tree where each node has at most two children; insertions fill level-by-level from left to right.</p>
+            </div>
+            <div class="controls">
+              <input type="text" id="btInput" placeholder="Enter number" aria-label="Binary tree value" />
+              <button type="button" class="btn btn-primary" id="btInsertBtn">Insert</button>
+              <button type="button" class="btn btn-danger" id="btDeleteBtn">Delete</button>
+              <button type="button" class="btn" id="btSearchBtn">Search</button>
+              <button type="button" class="btn" id="btClearBtn">Clear</button>
+            </div>
+            <div class="visual-area" id="btVisual"></div>
+            <div class="complexity-note">Time Complexity: Level-order Insert O(n) | Delete O(n) | Search O(n) | Space O(n)</div>
+          </section>
+
+          <!-- 8. BINARY SEARCH TREE -->
+          <section id="panel-bst" class="topic-panel" data-topic="bst">
+            <div class="topic-header">
+              <h2>Binary Search Tree (BST)</h2>
+              <p class="topic-desc">Ordered binary tree where left descendants are smaller and right descendants are larger than each node.</p>
+            </div>
+            <div class="controls">
+              <input type="text" id="bstInput" placeholder="Enter number" aria-label="BST value" />
+              <button type="button" class="btn btn-primary" id="bstInsertBtn">Insert</button>
+              <button type="button" class="btn btn-danger" id="bstDeleteBtn">Delete</button>
+              <button type="button" class="btn" id="bstSearchBtn">Search</button>
+              <button type="button" class="btn" id="bstSampleBtn">Sample</button>
+              <button type="button" class="btn" id="bstClearBtn">Clear</button>
+            </div>
+            <div class="visual-area" id="bstVisual"></div>
+            <div class="complexity-note">Time Complexity: Search/Insert/Delete Avg O(log n), Worst O(n) | Inorder yields sorted sequence</div>
+          </section>
+
+          <!-- 9. AVL TREE -->
+          <section id="panel-avl" class="topic-panel" data-topic="avl">
+            <div class="topic-header">
+              <h2>AVL Tree (Self-Balancing BST)</h2>
+              <p class="topic-desc">Height-balanced BST maintaining Balance Factor ∈ {-1, 0, +1} via LL, RR, LR, and RL rotations.</p>
+            </div>
+            <div class="controls">
+              <input type="text" id="avlInput" placeholder="Enter number" aria-label="AVL value" />
+              <button type="button" class="btn btn-primary" id="avlInsertBtn">Insert</button>
+              <button type="button" class="btn btn-danger" id="avlDeleteBtn">Delete</button>
+              <button type="button" class="btn" id="avlClearBtn">Clear</button>
+            </div>
+            <div class="visual-area" id="avlVisual"></div>
+            <div class="complexity-note">Time Complexity: Search O(log n) | Insert O(log n) | Delete O(log n) | Rotations O(1)</div>
+          </section>
+
+          <!-- 10. TRAVERSALS -->
+          <section id="panel-traversals" class="topic-panel" data-topic="traversals">
+            <div class="topic-header">
+              <h2>Tree Traversals</h2>
+              <p class="topic-desc">Animated node-by-node visits on a BST: Preorder (NLR), Inorder (LNR), Postorder (LRN), and Level-order (BFS).</p>
+            </div>
+            <div class="controls">
+              <input type="text" id="travInput" placeholder="Insert value (BST)" aria-label="Traversal tree insert value" />
+              <button type="button" class="btn" id="travInsertBtn">Insert Node</button>
+              <button type="button" class="btn btn-primary" id="travPreBtn">Preorder</button>
+              <button type="button" class="btn btn-primary" id="travInBtn">Inorder</button>
+              <button type="button" class="btn btn-primary" id="travPostBtn">Postorder</button>
+              <button type="button" class="btn btn-primary" id="travLevelBtn">Level-order</button>
+              <button type="button" class="btn" id="travSyncBstBtn">Use BST Tab</button>
+              <button type="button" class="btn" id="travResetBtn">Reset Sample</button>
+            </div>
+            <div class="visual-area" id="travVisual"></div>
+            <div class="complexity-note">Time Complexity: Preorder / Inorder / Postorder / Level-order = O(n) | Space O(h) or O(w)</div>
+          </section>
+        </main>
+      </div>
     </div>
-
-    <main id="mainContent">
-      <!-- 1. STACK -->
-      <section id="panel-stack" class="topic-panel" data-topic="stack">
-        <div class="topic-header">
-          <h2>Stack (LIFO)</h2>
-          <p class="topic-desc">A linear Last-In, First-Out structure where insertions and removals happen only at the TOP (max 8 items).</p>
-        </div>
-        <div class="controls">
-          <input type="text" id="stackInput" placeholder="Enter number" aria-label="Stack value" />
-          <button type="button" class="btn btn-primary" id="stackPushBtn">Push</button>
-          <button type="button" class="btn" id="stackPopBtn">Pop</button>
-          <button type="button" class="btn" id="stackPeekBtn">Peek</button>
-          <button type="button" class="btn btn-danger" id="stackClearBtn">Clear</button>
-        </div>
-        <div class="visual-area" id="stackVisual"></div>
-        <div class="complexity-note">Time Complexity: Push O(1) | Pop O(1) | Peek O(1) | Space O(n)</div>
-      </section>
-
-      <!-- 2. QUEUE -->
-      <section id="panel-queue" class="topic-panel" data-topic="queue">
-        <div class="topic-header">
-          <h2>Queue (FIFO)</h2>
-          <p class="topic-desc">A linear First-In, First-Out structure where items enter at the REAR and leave from the FRONT (max 8 items).</p>
-        </div>
-        <div class="controls">
-          <input type="text" id="queueInput" placeholder="Enter number" aria-label="Queue value" />
-          <button type="button" class="btn btn-primary" id="queueEnqueueBtn">Enqueue</button>
-          <button type="button" class="btn" id="queueDequeueBtn">Dequeue</button>
-          <button type="button" class="btn" id="queueFrontBtn">Front</button>
-          <button type="button" class="btn btn-danger" id="queueClearBtn">Clear</button>
-        </div>
-        <div class="visual-area" id="queueVisual"></div>
-        <div class="complexity-note">Time Complexity: Enqueue O(1) | Dequeue O(1) | Front O(1) | Space O(n)</div>
-      </section>
-
-      <!-- 3. TOWER OF HANOI -->
-      <section id="panel-hanoi" class="topic-panel" data-topic="hanoi">
-        <div class="topic-header">
-          <h2>Tower of Hanoi</h2>
-          <p class="topic-desc">Classic recursive puzzle: move all disks from peg A to peg C without placing a larger disk onto a smaller one.</p>
-        </div>
-        <div class="controls">
-          <label for="hanoiDisksSelect">Disks (2–6):
-            <select id="hanoiDisksSelect">
-              <option value="2">2 Disks</option>
-              <option value="3" selected>3 Disks</option>
-              <option value="4">4 Disks</option>
-              <option value="5">5 Disks</option>
-              <option value="6">6 Disks</option>
-            </select>
-          </label>
-          <button type="button" class="btn btn-primary" id="hanoiAutoBtn">Auto Solve</button>
-          <button type="button" class="btn" id="hanoiStepBtn">Next Step</button>
-          <button type="button" class="btn btn-danger" id="hanoiResetBtn">Reset</button>
-        </div>
-        <div class="visual-area" id="hanoiVisual"></div>
-        <div class="complexity-note">Time Complexity: O(2^n) — Minimum moves required = 2^n - 1 | Space O(n)</div>
-      </section>
-
-      <!-- 4. SINGLY LINKED LIST -->
-      <section id="panel-singly" class="topic-panel" data-topic="singly">
-        <div class="topic-header">
-          <h2>Singly Linked List</h2>
-          <p class="topic-desc">A chain of [data | next] nodes connected by forward pointers ending at NULL.</p>
-        </div>
-        <div class="controls">
-          <input type="text" id="sllInput" placeholder="Enter number" aria-label="Singly linked list value" />
-          <button type="button" class="btn btn-primary" id="sllInsertHeadBtn">Insert Head</button>
-          <button type="button" class="btn btn-primary" id="sllInsertTailBtn">Insert Tail</button>
-          <button type="button" class="btn" id="sllDeleteHeadBtn">Delete Head</button>
-          <button type="button" class="btn" id="sllDeleteTailBtn">Delete Tail</button>
-          <button type="button" class="btn btn-danger" id="sllDeleteValBtn">Delete Value</button>
-          <button type="button" class="btn" id="sllSearchBtn">Search</button>
-        </div>
-        <div class="visual-area" id="sllVisual"></div>
-        <div class="complexity-note">Time Complexity: Insert/Delete Head O(1) | Insert/Delete Tail O(n) | Search/Delete Value O(n)</div>
-      </section>
-
-      <!-- 5. CIRCULAR LINKED LIST -->
-      <section id="panel-circular" class="topic-panel" data-topic="circular">
-        <div class="topic-header">
-          <h2>Circular Linked List</h2>
-          <p class="topic-desc">A linked list of [data | next] nodes where the last node's next pointer loops back to HEAD.</p>
-        </div>
-        <div class="controls">
-          <input type="text" id="cllInput" placeholder="Enter number" aria-label="Circular linked list value" />
-          <button type="button" class="btn btn-primary" id="cllInsertHeadBtn">Insert Head</button>
-          <button type="button" class="btn btn-primary" id="cllInsertTailBtn">Insert Tail</button>
-          <button type="button" class="btn" id="cllDeleteHeadBtn">Delete Head</button>
-          <button type="button" class="btn" id="cllDeleteTailBtn">Delete Tail</button>
-          <button type="button" class="btn btn-danger" id="cllDeleteValBtn">Delete Value</button>
-          <button type="button" class="btn" id="cllSearchBtn">Search</button>
-        </div>
-        <div class="visual-area" id="cllVisual"></div>
-        <div class="complexity-note">Time Complexity: Insert/Delete Head O(n) (or O(1) with tail pointer) | Search/Delete Value O(n)</div>
-      </section>
-
-      <!-- 6. SPARSE MATRIX -->
-      <section id="panel-sparse" class="topic-panel" data-topic="sparse">
-        <div class="topic-header">
-          <h2>Sparse Matrix (5×5 Triplet Representation)</h2>
-          <p class="topic-desc">Stores only non-zero entries as (row, col, value) triplets to save memory on mostly-zero matrices.</p>
-        </div>
-        <div class="controls">
-          <label>Row (0–4): <input type="number" id="sparseRow" class="sm-num" min="0" max="4" value="0" /></label>
-          <label>Col (0–4): <input type="number" id="sparseCol" class="sm-num" min="0" max="4" value="0" /></label>
-          <label>Value: <input type="text" id="sparseVal" class="sm-num" placeholder="e.g. 9" /></label>
-          <button type="button" class="btn btn-primary" id="sparseSetBtn">Set Cell</button>
-          <button type="button" class="btn" id="sparseRandomBtn">Random</button>
-          <button type="button" class="btn btn-danger" id="sparseClearBtn">Clear</button>
-        </div>
-        <div class="visual-area" id="sparseVisual"></div>
-        <div class="complexity-note">Time Complexity: Dense Access O(1) | Triplet Lookup O(k) | Space: O(3k) vs O(R×C)</div>
-      </section>
-
-      <!-- 7. BINARY TREE -->
-      <section id="panel-binary-tree" class="topic-panel" data-topic="binary-tree">
-        <div class="topic-header">
-          <h2>Binary Tree</h2>
-          <p class="topic-desc">Hierarchical tree where each node has at most two children; insertions fill level-by-level from left to right.</p>
-        </div>
-        <div class="controls">
-          <input type="text" id="btInput" placeholder="Enter number" aria-label="Binary tree value" />
-          <button type="button" class="btn btn-primary" id="btInsertBtn">Insert</button>
-          <button type="button" class="btn btn-danger" id="btDeleteBtn">Delete</button>
-          <button type="button" class="btn" id="btSearchBtn">Search</button>
-          <button type="button" class="btn" id="btClearBtn">Clear</button>
-        </div>
-        <div class="visual-area" id="btVisual"></div>
-        <div class="complexity-note">Time Complexity: Level-order Insert O(n) | Delete O(n) | Search O(n) | Space O(n)</div>
-      </section>
-
-      <!-- 8. BINARY SEARCH TREE -->
-      <section id="panel-bst" class="topic-panel" data-topic="bst">
-        <div class="topic-header">
-          <h2>Binary Search Tree (BST)</h2>
-          <p class="topic-desc">Ordered binary tree where left descendants are smaller and right descendants are larger than each node.</p>
-        </div>
-        <div class="controls">
-          <input type="text" id="bstInput" placeholder="Enter number" aria-label="BST value" />
-          <button type="button" class="btn btn-primary" id="bstInsertBtn">Insert</button>
-          <button type="button" class="btn btn-danger" id="bstDeleteBtn">Delete</button>
-          <button type="button" class="btn" id="bstSearchBtn">Search</button>
-          <button type="button" class="btn" id="bstSampleBtn">Sample</button>
-          <button type="button" class="btn" id="bstClearBtn">Clear</button>
-        </div>
-        <div class="visual-area" id="bstVisual"></div>
-        <div class="complexity-note">Time Complexity: Search/Insert/Delete Avg O(log n), Worst O(n) | Inorder yields sorted sequence</div>
-      </section>
-
-      <!-- 9. AVL TREE -->
-      <section id="panel-avl" class="topic-panel" data-topic="avl">
-        <div class="topic-header">
-          <h2>AVL Tree (Self-Balancing BST)</h2>
-          <p class="topic-desc">Height-balanced BST maintaining Balance Factor ∈ {-1, 0, +1} via LL, RR, LR, and RL rotations.</p>
-        </div>
-        <div class="controls">
-          <input type="text" id="avlInput" placeholder="Enter number" aria-label="AVL value" />
-          <button type="button" class="btn btn-primary" id="avlInsertBtn">Insert</button>
-          <button type="button" class="btn btn-danger" id="avlDeleteBtn">Delete</button>
-          <button type="button" class="btn" id="avlClearBtn">Clear</button>
-        </div>
-        <div class="visual-area" id="avlVisual"></div>
-        <div class="complexity-note">Time Complexity: Search O(log n) | Insert O(log n) | Delete O(log n) | Rotations O(1)</div>
-      </section>
-
-      <!-- 10. TRAVERSALS -->
-      <section id="panel-traversals" class="topic-panel" data-topic="traversals">
-        <div class="topic-header">
-          <h2>Tree Traversals</h2>
-          <p class="topic-desc">Animated node-by-node visits on a BST: Preorder (NLR), Inorder (LNR), Postorder (LRN), and Level-order (BFS).</p>
-        </div>
-        <div class="controls">
-          <input type="text" id="travInput" placeholder="Insert value (BST)" aria-label="Traversal tree insert value" />
-          <button type="button" class="btn" id="travInsertBtn">Insert Node</button>
-          <button type="button" class="btn btn-primary" id="travPreBtn">Preorder</button>
-          <button type="button" class="btn btn-primary" id="travInBtn">Inorder</button>
-          <button type="button" class="btn btn-primary" id="travPostBtn">Postorder</button>
-          <button type="button" class="btn btn-primary" id="travLevelBtn">Level-order</button>
-          <button type="button" class="btn" id="travSyncBstBtn">Use BST Tab</button>
-          <button type="button" class="btn" id="travResetBtn">Reset Sample</button>
-        </div>
-        <div class="visual-area" id="travVisual"></div>
-        <div class="complexity-note">Time Complexity: Preorder / Inorder / Postorder / Level-order = O(n) | Space O(h) or O(w)</div>
-      </section>
-    </main>
   </div>
 
   <script>
@@ -1090,7 +1307,6 @@
       let uidCounter = 1;
       const nextUid = () => uidCounter++;
 
-      // Animation cancellation tokens per topic
       const animTokens = {};
       function bumpToken(key) {
         animTokens[key] = (animTokens[key] || 0) + 1;
@@ -1117,7 +1333,7 @@
         }
         const num = Number(raw);
         if (!Number.isFinite(num)) {
-          setStatus(`Number out of range.`, "error");
+          setStatus("Number out of range.", "error");
           return null;
         }
         return num;
@@ -1150,13 +1366,21 @@
       });
 
       /* Build Nav Tabs & Hash Routing */
-      TOPICS.forEach((t) => {
+      TOPICS.forEach((t, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "nav-tab";
         btn.dataset.topic = t.id;
-        btn.textContent = t.label;
         btn.setAttribute("role", "tab");
+
+        const num = document.createElement("span");
+        num.className = "tab-num";
+        num.textContent = String(idx + 1);
+        const lbl = document.createElement("span");
+        lbl.textContent = t.label;
+        btn.appendChild(num);
+        btn.appendChild(lbl);
+
         btn.addEventListener("click", () => switchTopic(t.id, true));
         navBar.appendChild(btn);
       });
@@ -1171,7 +1395,6 @@
 
       function switchTopic(topicId, updateHash) {
         if (!TOPICS.some((t) => t.id === topicId)) topicId = "stack";
-        // Stop any running Hanoi auto-solve or traversal animations when leaving
         if (activeTopic !== topicId) {
           stopHanoiAuto();
           bumpToken("singly");
@@ -1202,6 +1425,14 @@
         switchTopic(resolveTopicFromHash(), false);
       });
 
+      function buildCapBadge(count, max) {
+        const wrap = document.createElement("div");
+        wrap.className = "cap-wrap";
+        const pct = Math.round((count / max) * 100);
+        wrap.innerHTML = `<span>Size: ${count} / ${max}</span><div class="cap-bar"><div class="cap-fill" style="width:${pct}%"></div></div>`;
+        return wrap;
+      }
+
       /* ========== 1. STACK ========== */
       const STACK_MAX = 8;
       let stackData = [];
@@ -1213,11 +1444,7 @@
         stackVisual.innerHTML = "";
         const stage = document.createElement("div");
         stage.className = "stack-stage";
-
-        const meta = document.createElement("div");
-        meta.className = "stack-meta";
-        meta.textContent = `Size: ${stackData.length} / ${STACK_MAX}`;
-        stage.appendChild(meta);
+        stage.appendChild(buildCapBadge(stackData.length, STACK_MAX));
 
         const box = document.createElement("div");
         box.className = "stack-box";
@@ -1299,11 +1526,7 @@
         queueVisual.innerHTML = "";
         const stage = document.createElement("div");
         stage.className = "queue-stage";
-
-        const meta = document.createElement("div");
-        meta.className = "stack-meta";
-        meta.textContent = `Size: ${queueData.length} / ${QUEUE_MAX}`;
-        stage.appendChild(meta);
+        stage.appendChild(buildCapBadge(queueData.length, QUEUE_MAX));
 
         const track = document.createElement("div");
         track.className = "queue-track";
@@ -1381,7 +1604,14 @@
       bindEnterKey(queueInput, document.getElementById("queueEnqueueBtn"));
 
       /* ========== 3. TOWER OF HANOI ========== */
-      const DISK_COLORS = ["#ef4444", "#f97316", "#eab308", "#10b981", "#3b82f6", "#8b5cf6"];
+      const DISK_GRADIENTS = [
+        "linear-gradient(135deg, #f43f5e, #e11d48)",
+        "linear-gradient(135deg, #fb923c, #ea580c)",
+        "linear-gradient(135deg, #facc15, #ca8a04)",
+        "linear-gradient(135deg, #34d399, #059669)",
+        "linear-gradient(135deg, #38bdf8, #0284c7)",
+        "linear-gradient(135deg, #a78bfa, #7c3aed)"
+      ];
       let hanoiN = 3;
       let hanoiPegs = { A: [], B: [], C: [] };
       let hanoiSteps = [];
@@ -1428,7 +1658,7 @@
         hdr.className = "hanoi-header";
         hdr.innerHTML = `
           <span class="hanoi-badge">Moves: ${hanoiStepIdx} / ${totalOptimal}</span>
-          <span class="hanoi-badge">Formula: 2^${hanoiN} - 1 = ${totalOptimal}</span>
+          <span class="hanoi-badge">Optimal: 2^${hanoiN} - 1 = ${totalOptimal}</span>
         `;
         hanoiVisual.appendChild(hdr);
 
@@ -1453,9 +1683,9 @@
           hanoiPegs[pegName].forEach((diskSize) => {
             const disk = document.createElement("div");
             disk.className = "disk";
-            const pct = 28 + (diskSize / hanoiN) * 60;
+            const pct = 28 + (diskSize / hanoiN) * 62;
             disk.style.width = pct + "%";
-            disk.style.background = DISK_COLORS[(diskSize - 1) % DISK_COLORS.length];
+            disk.style.background = DISK_GRADIENTS[(diskSize - 1) % DISK_GRADIENTS.length];
             disk.textContent = String(diskSize);
             area.appendChild(disk);
           });
@@ -1513,7 +1743,7 @@
           resetHanoi(hanoiN);
         }
         hanoiAutoBtn.textContent = "Pause";
-        const interval = hanoiN >= 5 ? 240 : 420;
+        const interval = hanoiN >= 5 ? 230 : 400;
         advanceHanoiStep();
         if (hanoiStepIdx < hanoiSteps.length) {
           hanoiTimer = setInterval(() => {
@@ -1543,11 +1773,11 @@
           svg.setAttribute("height", "110");
           svg.setAttribute("viewBox", "0 0 320 110");
           svg.innerHTML = `
-            <rect x="20" y="34" width="76" height="36" rx="8" fill="var(--primary)" />
+            <rect x="20" y="34" width="76" height="36" rx="10" fill="var(--primary)" />
             <text x="58" y="52" fill="#fff" font-family="var(--mono)" font-weight="700" font-size="13" text-anchor="middle" dominant-baseline="central">HEAD</text>
-            <line x1="96" y1="52" x2="152" y2="52" stroke="var(--edge-stroke)" stroke-width="2.5" />
+            <line x1="96" y1="52" x2="152" y2="52" stroke="var(--edge-stroke)" stroke-width="2.6" />
             <polygon points="152,46 164,52 152,58" fill="var(--edge-stroke)" />
-            <rect x="166" y="34" width="84" height="36" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="2" />
+            <rect x="166" y="34" width="84" height="36" rx="10" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="2" />
             <text x="208" y="52" fill="var(--text-muted)" font-family="var(--mono)" font-weight="700" font-size="13" text-anchor="middle" dominant-baseline="central">NULL</text>
           `;
           host.appendChild(svg);
@@ -1556,20 +1786,19 @@
           return;
         }
 
-        const nodeW = 104;
-        const nodeH = 44;
-        const gap = 36;
+        const nodeW = 108;
+        const nodeH = 46;
+        const gap = 38;
         const startX = 28;
         const y = 46;
-        const extraTailW = isCircular ? 36 : 96;
+        const extraTailW = isCircular ? 38 : 98;
         const totalW = startX + nodes.length * nodeW + (nodes.length - 1) * gap + extraTailW + 24;
-        const totalH = isCircular ? 148 : 114;
+        const totalH = isCircular ? 152 : 114;
 
         svg.setAttribute("width", String(totalW));
         svg.setAttribute("height", String(totalH));
         svg.setAttribute("viewBox", `0 0 ${totalW} ${totalH}`);
 
-        // HEAD label above first node
         const headBadge = document.createElementNS(NS, "text");
         headBadge.setAttribute("x", String(startX + nodeW / 2));
         headBadge.setAttribute("y", "20");
@@ -1586,46 +1815,42 @@
           const isFound = idx === foundIdx;
           const isVisit = idx === highlightIdx;
           const strokeColor = isFound ? "var(--success)" : isVisit ? "var(--warning)" : "var(--primary)";
-          const fillColor = isFound ? "var(--success-soft)" : isVisit ? "var(--warning-soft)" : "var(--surface)";
+          const fillColor = isFound ? "var(--success-soft)" : isVisit ? "var(--warning-soft)" : "var(--surface-solid)";
 
-          // Outer box [data | next]
           const rect = document.createElementNS(NS, "rect");
           rect.setAttribute("x", String(x));
           rect.setAttribute("y", String(y));
           rect.setAttribute("width", String(nodeW));
           rect.setAttribute("height", String(nodeH));
-          rect.setAttribute("rx", "8");
+          rect.setAttribute("rx", "10");
           rect.setAttribute("fill", fillColor);
           rect.setAttribute("stroke", strokeColor);
           rect.setAttribute("stroke-width", isFound || isVisit ? "3" : "2.2");
           svg.appendChild(rect);
 
-          // Divider line
           const div = document.createElementNS(NS, "line");
-          div.setAttribute("x1", String(x + 64));
+          div.setAttribute("x1", String(x + 66));
           div.setAttribute("y1", String(y));
-          div.setAttribute("x2", String(x + 64));
+          div.setAttribute("x2", String(x + 66));
           div.setAttribute("y2", String(y + nodeH));
           div.setAttribute("stroke", strokeColor);
           div.setAttribute("stroke-width", "1.8");
           svg.appendChild(div);
 
-          // Data text
           const txt = document.createElementNS(NS, "text");
-          txt.setAttribute("x", String(x + 32));
+          txt.setAttribute("x", String(x + 33));
           txt.setAttribute("y", String(y + nodeH / 2));
           txt.setAttribute("fill", "var(--text)");
           txt.setAttribute("font-family", "var(--mono)");
-          txt.setAttribute("font-weight", "700");
+          txt.setAttribute("font-weight", "800");
           txt.setAttribute("font-size", "14");
           txt.setAttribute("text-anchor", "middle");
           txt.setAttribute("dominant-baseline", "central");
           txt.textContent = String(val);
           svg.appendChild(txt);
 
-          // Next label
           const nextTxt = document.createElementNS(NS, "text");
-          nextTxt.setAttribute("x", String(x + 84));
+          nextTxt.setAttribute("x", String(x + 87));
           nextTxt.setAttribute("y", String(y + nodeH / 2));
           nextTxt.setAttribute("fill", "var(--text-muted)");
           nextTxt.setAttribute("font-family", "var(--mono)");
@@ -1636,7 +1861,6 @@
           nextTxt.textContent = "next";
           svg.appendChild(nextTxt);
 
-          // Forward arrow
           if (idx < nodes.length - 1) {
             const ax1 = x + nodeW;
             const ax2 = x + nodeW + gap - 8;
@@ -1647,7 +1871,7 @@
             line.setAttribute("x2", String(ax2));
             line.setAttribute("y2", String(ay));
             line.setAttribute("stroke", "var(--edge-stroke)");
-            line.setAttribute("stroke-width", "2.5");
+            line.setAttribute("stroke-width", "2.6");
             svg.appendChild(line);
 
             const arrow = document.createElementNS(NS, "polygon");
@@ -1668,7 +1892,7 @@
           line.setAttribute("x2", String(ax2));
           line.setAttribute("y2", String(ay));
           line.setAttribute("stroke", "var(--edge-stroke)");
-          line.setAttribute("stroke-width", "2.5");
+          line.setAttribute("stroke-width", "2.6");
           svg.appendChild(line);
 
           const arrow = document.createElementNS(NS, "polygon");
@@ -1681,9 +1905,9 @@
           nullRect.setAttribute("y", String(y + 4));
           nullRect.setAttribute("width", "66");
           nullRect.setAttribute("height", String(nodeH - 8));
-          nullRect.setAttribute("rx", "7");
-          nullRect.setAttribute("fill", "var(--surface)");
-          nullRect.setAttribute("stroke", "var(--border)");
+          nullRect.setAttribute("rx", "9");
+          nullRect.setAttribute("fill", "var(--surface-solid)");
+          nullRect.setAttribute("stroke", "var(--border-strong)");
           nullRect.setAttribute("stroke-width", "2");
           svg.appendChild(nullRect);
 
@@ -1699,19 +1923,18 @@
           nullTxt.textContent = "NULL";
           svg.appendChild(nullTxt);
         } else {
-          // Circular return path from last node's right edge back to HEAD node's left edge
           const startBackX = lastX + nodeW;
           const midY = y + nodeH / 2;
-          const loopBottomY = y + nodeH + 34;
+          const loopBottomY = y + nodeH + 36;
           const endBackX = startX;
           const path = document.createElementNS(NS, "path");
           path.setAttribute(
             "d",
-            `M ${startBackX} ${midY} L ${startBackX + 20} ${midY} L ${startBackX + 20} ${loopBottomY} L ${endBackX - 18} ${loopBottomY} L ${endBackX - 18} ${midY} L ${endBackX - 6} ${midY}`
+            `M ${startBackX} ${midY} L ${startBackX + 20} ${midY} Q ${startBackX + 24} ${loopBottomY} ${startBackX + 10} ${loopBottomY} L ${endBackX - 10} ${loopBottomY} Q ${endBackX - 22} ${loopBottomY} ${endBackX - 18} ${midY} L ${endBackX - 6} ${midY}`
           );
           path.setAttribute("fill", "none");
           path.setAttribute("stroke", "var(--accent)");
-          path.setAttribute("stroke-width", "2.5");
+          path.setAttribute("stroke-width", "2.6");
           svg.appendChild(path);
 
           const arrow = document.createElementNS(NS, "polygon");
@@ -1721,10 +1944,10 @@
 
           const lbl = document.createElementNS(NS, "text");
           lbl.setAttribute("x", String((startBackX + endBackX) / 2));
-          lbl.setAttribute("y", String(loopBottomY + 16));
+          lbl.setAttribute("y", String(loopBottomY + 18));
           lbl.setAttribute("fill", "var(--accent)");
           lbl.setAttribute("font-family", "var(--mono)");
-          lbl.setAttribute("font-weight", "700");
+          lbl.setAttribute("font-weight", "800");
           lbl.setAttribute("font-size", "11");
           lbl.setAttribute("text-anchor", "middle");
           lbl.textContent = "↻ points back to HEAD";
@@ -1816,7 +2039,7 @@
             if (animTokens[cfg.key] !== token) return;
             redraw(i, -1);
             setStatus(`Checking index ${i} (value = ${list[i]})...`, "info");
-            await sleep(420);
+            await sleep(400);
             if (animTokens[cfg.key] !== token) return;
             if (list[i] === val) {
               redraw(-1, i);
@@ -1881,7 +2104,6 @@
         const wrap = document.createElement("div");
         wrap.className = "sparse-grid-wrap";
 
-        // 5x5 Matrix Panel
         const mBox = document.createElement("div");
         mBox.className = "matrix-box";
         mBox.innerHTML = "<h3>5×5 Matrix (click cell to select)</h3>";
@@ -1917,7 +2139,6 @@
         }
         mBox.appendChild(mTable);
 
-        // Triplet Table Panel
         const tBox = document.createElement("div");
         tBox.className = "triplet-box";
         tBox.innerHTML = `<h3>Triplet Table (${triplets.length} non-zero)</h3>`;
@@ -1941,8 +2162,7 @@
         wrap.appendChild(tBox);
         sparseVisual.appendChild(wrap);
 
-        // Memory saved stats (4 bytes per integer)
-        const totalCells = SPARSE_SIZE * SPARSE_SIZE; // 25
+        const totalCells = SPARSE_SIZE * SPARSE_SIZE;
         const fullUnits = totalCells;
         const tripletUnits = triplets.length * 3;
         const savedUnits = fullUnits - tripletUnits;
@@ -1951,11 +2171,11 @@
         const stats = document.createElement("div");
         stats.className = "memory-stats";
         stats.innerHTML = `
-          <span>Full Matrix: ${fullUnits} ints (${fullUnits * 4} bytes)</span>
-          <span>Triplet Table: ${tripletUnits} ints (${tripletUnits * 4} bytes)</span>
+          <span>Full Matrix: ${fullUnits} ints (${fullUnits * 4} B)</span>
+          <span>Triplet Table: ${tripletUnits} ints (${tripletUnits * 4} B)</span>
           <span style="color:${savedUnits >= 0 ? "var(--success)" : "var(--warning)"}">
             ${savedUnits >= 0
-              ? `Memory Saved: ${savedUnits} ints (${savedUnits * 4} bytes, ${savedPct}%)`
+              ? `Memory Saved: ${savedUnits} ints (${savedUnits * 4} B, ${savedPct}%)`
               : `Overhead: ${Math.abs(savedUnits)} ints (not sparse, > 8 non-zero)`}
           </span>
         `;
@@ -1980,7 +2200,7 @@
 
       document.getElementById("sparseRandomBtn").addEventListener("click", () => {
         sparseGrid = Array.from({ length: SPARSE_SIZE }, () => Array(SPARSE_SIZE).fill(0));
-        const count = 4 + Math.floor(Math.random() * 3); // 4..6 non-zero entries
+        const count = 4 + Math.floor(Math.random() * 3);
         let placed = 0;
         while (placed < count) {
           const r = Math.floor(Math.random() * SPARSE_SIZE);
@@ -2011,7 +2231,6 @@
           emptyText = "Tree is empty"
         } = options;
 
-        // Remove any previous SVG in container (keep extra elements if caller manages them)
         const oldSvg = container.querySelector("svg.tree-svg");
         if (oldSvg) oldSvg.remove();
         const oldEmpty = container.querySelector(".empty-msg");
@@ -2025,7 +2244,6 @@
           return;
         }
 
-        // Compute inorder ranks and depths for guaranteed overlap-free layout
         const nodes = [];
         let maxDepth = 0;
         function assignInorder(node, depth) {
@@ -2042,7 +2260,7 @@
         const gap = Math.min(92, Math.max(46, (W - 90) / Math.max(nCount, 1)));
         const startX = (W - (nCount - 1) * gap) / 2;
         const levelStep = maxDepth > 4 ? 60 : 72;
-        const H = Math.max(290, 68 + maxDepth * levelStep + 48);
+        const H = Math.max(295, 68 + maxDepth * levelStep + 50);
 
         const posMap = new Map();
         nodes.forEach(({ node, depth, rank }) => {
@@ -2058,7 +2276,6 @@
         svg.setAttribute("class", "tree-svg");
         svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
-        // Edges first
         nodes.forEach(({ node }) => {
           const p = posMap.get(node.id);
           [node.left, node.right].forEach((child) => {
@@ -2074,7 +2291,6 @@
           });
         });
 
-        // Nodes
         nodes.forEach(({ node }) => {
           const p = posMap.get(node.id);
           const circle = document.createElementNS(NS, "circle");
@@ -2086,7 +2302,7 @@
           circle.setAttribute("class", cls);
           circle.setAttribute("cx", String(p.x));
           circle.setAttribute("cy", String(p.y));
-          circle.setAttribute("r", "21");
+          circle.setAttribute("r", "22");
           svg.appendChild(circle);
 
           const text = document.createElementNS(NS, "text");
@@ -2103,7 +2319,7 @@
             const bfTxt = document.createElementNS(NS, "text");
             bfTxt.setAttribute("class", "bf-badge");
             bfTxt.setAttribute("x", String(p.x));
-            bfTxt.setAttribute("y", String(p.y + 33));
+            bfTxt.setAttribute("y", String(p.y + 35));
             bfTxt.textContent = `BF:${bf > 0 ? "+" + bf : bf}`;
             svg.appendChild(bfTxt);
           }
@@ -2202,14 +2418,12 @@
         }
         const token = bumpToken("binary-tree");
         const q = [btRoot];
-        const visited = new Set();
         while (q.length) {
           if (animTokens["binary-tree"] !== token) return;
           const curr = q.shift();
-          visited.add(curr.id);
           renderBT({ highlightIds: new Set([curr.id]) });
           setStatus(`Checking node ${curr.val}...`, "info");
-          await sleep(420);
+          await sleep(400);
           if (animTokens["binary-tree"] !== token) return;
           if (curr.val === val) {
             renderBT({ foundIds: new Set([curr.id]) });
@@ -2272,7 +2486,6 @@
           root.right = res.root;
           return { root, deleted: res.deleted, caseDesc: res.caseDesc };
         }
-        // Found node
         if (!root.left && !root.right) {
           return { root: null, deleted: true, caseDesc: "leaf node" };
         }
@@ -2282,7 +2495,6 @@
         if (!root.right) {
           return { root: root.left, deleted: true, caseDesc: "one left child" };
         }
-        // Two children: inorder successor (min in right subtree)
         let succ = root.right;
         while (succ.left) succ = succ.left;
         root.val = succ.val;
@@ -2343,7 +2555,7 @@
           pathIds.add(curr.id);
           renderBST({ highlightIds: pathIds });
           setStatus(`Comparing ${val} with ${curr.val}...`, "info");
-          await sleep(450);
+          await sleep(420);
           if (animTokens["bst"] !== token) return;
           if (val === curr.val) {
             renderBST({ highlightIds: pathIds, foundIds: new Set([curr.id]) });
@@ -2422,21 +2634,18 @@
         avlUpdateH(node);
         const bf = avlBF(node);
 
-        // LL Case -> Right Rotation
         if (bf > 1 && val < node.left.val) {
           ctx.rotations.push(`LL imbalance at ${node.val}: Right Rotation`);
           const newRoot = rightRotate(node);
           ctx.rotatedIds.add(newRoot.id);
           return newRoot;
         }
-        // RR Case -> Left Rotation
         if (bf < -1 && val > node.right.val) {
           ctx.rotations.push(`RR imbalance at ${node.val}: Left Rotation`);
           const newRoot = leftRotate(node);
           ctx.rotatedIds.add(newRoot.id);
           return newRoot;
         }
-        // LR Case -> Left then Right Rotation
         if (bf > 1 && val > node.left.val) {
           ctx.rotations.push(`LR imbalance at ${node.val}: Left-Right (LR) Rotation`);
           node.left = leftRotate(node.left);
@@ -2444,7 +2653,6 @@
           ctx.rotatedIds.add(newRoot.id);
           return newRoot;
         }
-        // RL Case -> Right then Left Rotation
         if (bf < -1 && val < node.right.val) {
           ctx.rotations.push(`RL imbalance at ${node.val}: Right-Left (RL) Rotation`);
           node.right = rightRotate(node.right);
@@ -2477,14 +2685,12 @@
         avlUpdateH(node);
         const bf = avlBF(node);
 
-        // LL -> Right Rotation
         if (bf > 1 && avlBF(node.left) >= 0) {
           ctx.rotations.push(`LL imbalance at ${node.val}: Right Rotation`);
           const newRoot = rightRotate(node);
           ctx.rotatedIds.add(newRoot.id);
           return newRoot;
         }
-        // LR -> Left-Right Rotation
         if (bf > 1 && avlBF(node.left) < 0) {
           ctx.rotations.push(`LR imbalance at ${node.val}: Left-Right (LR) Rotation`);
           node.left = leftRotate(node.left);
@@ -2492,14 +2698,12 @@
           ctx.rotatedIds.add(newRoot.id);
           return newRoot;
         }
-        // RR -> Left Rotation
         if (bf < -1 && avlBF(node.right) <= 0) {
           ctx.rotations.push(`RR imbalance at ${node.val}: Left Rotation`);
           const newRoot = leftRotate(node);
           ctx.rotatedIds.add(newRoot.id);
           return newRoot;
         }
-        // RL -> Right-Left Rotation
         if (bf < -1 && avlBF(node.right) > 0) {
           ctx.rotations.push(`RL imbalance at ${node.val}: Right-Left (RL) Rotation`);
           node.right = rightRotate(node.right);
@@ -2674,7 +2878,7 @@
             highlightIds: new Set([node.id])
           });
           setStatus(`${mode} visiting ${node.val} (${i + 1}/${order.length})`, "info");
-          await sleep(420);
+          await sleep(400);
           if (animTokens["traversals"] !== token) return;
           visitedIds.add(node.id);
         }
