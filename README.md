@@ -62,18 +62,6 @@ All markup, styling, and logic live inside a single self-contained [`index.html`
 
 ---
 
-## Running Locally
-
-Because `index.html` has zero build steps or external dependencies, you can either open it directly in any modern browser or serve it locally:
-
-```powershell
-npx serve .
-```
-
-Then open `http://localhost:3000` (or `http://localhost:3000/#avl` to jump straight to AVL Tree).
-
----
-
 ## Project Structure
 
 ```text
